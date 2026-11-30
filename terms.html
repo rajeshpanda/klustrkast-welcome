@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms of use · KlustrKast & KlustrLink</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<meta name="description" content="Terms of use for KlustrKast and KlustrLink.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Terms of use · KlustrKast & KlustrLink">
+<meta property="og:description" content="Terms of use for KlustrKast and KlustrLink.">
+<meta property="og:url" content="https://rajeshpanda.github.io/klustrkast-welcome/terms">
+<link rel="canonical" href="https://rajeshpanda.github.io/klustrkast-welcome/terms">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+@font-face{font-family:"KKDot";src:url("dotmatrix.ttf") format("truetype");font-display:swap}
+/* Layout: reference manual. Sticky contents rail on wide screens, single reading column (max ~70ch) beside it;
+   on phones the contents collapse into a details block at the top. Same tokens as the landing page. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --surface-2:#e9ebee; --hero:#14171b;
+  --fg:#191c20; --muted:#646a71; --faint:#9298a0; --border:#e3e6e9;
+  --accent:#dd3b2e; --accent-ink:#ffffff; --ok:#1f9d57; --warn:#b26a00; --warn-bg:#fff6e5;
+  --radius:16px;
+  --font-head:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1013; --surface:#15181c; --surface-2:#1b1f24; --hero:#0a0c0e;
+  --fg:#eceef1; --muted:#a3a9b0; --faint:#6d737a; --border:#262b31;
+  --accent:#f0564a; --ok:#4cc38a; --warn:#e2a23b; --warn-bg:#2a2113;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e1013; --surface:#15181c; --surface-2:#1b1f24; --hero:#0a0c0e;
+  --fg:#eceef1; --muted:#a3a9b0; --faint:#6d737a; --border:#262b31;
+  --accent:#f0564a; --ok:#4cc38a; --warn:#e2a23b; --warn-bg:#2a2113;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-head);text-wrap:balance;margin:0;letter-spacing:-0.01em}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:18px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand b{font-family:"KKDot",var(--font-head);font-size:20px;font-weight:400;text-transform:uppercase;letter-spacing:2px}
+.brand span{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:14px;border-radius:999px;padding:.6em 1.15em;text-decoration:none;border:1px solid transparent;white-space:nowrap;transition:transform .18s var(--ease),filter .18s}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}}
+
+/* Title block */
+.title{padding-block:26px 30px;border-bottom:1px solid var(--border)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.title h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;margin-top:10px}
+.title p{color:var(--muted);max-width:60ch;margin:14px 0 0;font-size:17px}
+.meta{margin-top:14px;font-size:13px;color:var(--faint)}
+
+/* Two-column body */
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding-block:34px 60px;align-items:start}
+.toc{position:sticky;top:18px;font-size:14px}
+.toc b{display:block;font-family:var(--font-head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--border)}
+.toc a{display:block;padding:5px 0 5px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;transition:color .15s,border-color .15s}
+.toc a:hover{color:var(--fg)}
+.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:500}
+.toc-m{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}
+  .toc{display:none}
+  .toc-m{display:block;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .toc-m summary{cursor:pointer;list-style:none;padding:13px 16px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  .toc-m summary::-webkit-details-marker{display:none}
+  .toc-m summary::after{content:"+";color:var(--muted);font-size:20px;line-height:1;transition:transform .25s var(--ease)}
+  .toc-m[open] summary::after{transform:rotate(45deg)}
+  .toc-m ol{margin:0;padding:0 16px 12px 36px;color:var(--muted)}
+  .toc-m a{display:block;padding:5px 0;text-decoration:none}
+}
+
+/* Content */
+.doc{min-width:0;max-width:720px}
+.doc section{padding-top:38px;scroll-margin-top:8px}
+.doc section:first-child{padding-top:0}
+.doc h2{font-size:clamp(23px,3.4vw,28px);display:flex;align-items:baseline;gap:12px}
+.doc h2 .n{font-size:14px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.doc h3{font-size:17px;margin-top:26px}
+.doc p{margin:10px 0 0}
+.doc ul,.doc ol{margin:10px 0 0;padding-left:1.3em}
+.doc li{margin-top:6px}
+.doc li::marker{color:var(--faint)}
+.doc ol.steps{list-style:none;padding:0;counter-reset:s}
+.doc ol.steps>li{counter-increment:s;position:relative;padding-left:42px;margin-top:14px}
+.doc ol.steps>li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:999px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--accent)}
+.ui{font-weight:600;white-space:nowrap}
+.dot{font-family:"KKDot",var(--font-head);text-transform:uppercase;letter-spacing:1.5px;font-size:.92em;white-space:nowrap}
+.lead-in{color:var(--muted)}
+
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:13px 16px;margin-top:16px;font-size:15px}
+.note.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.note svg{flex:none;margin-top:3px;width:18px;height:18px;color:var(--accent)}
+.note.warn svg{color:var(--warn)}
+.note b{font-weight:600}
+
+.tbl{margin-top:14px;overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);background:var(--surface-2)}
+td:first-child{font-weight:600;white-space:nowrap}
+
+.figs{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+figure{margin:0;width:min(100%,210px);background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;aspect-ratio:540/1140;object-fit:cover;object-position:top;background:var(--surface-2)}
+.figs.steps-shots figure{width:min(100%,300px)}
+.figs.steps-shots figure img{aspect-ratio:auto;object-fit:contain}
+figcaption{font-size:12.5px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--border)}
+
+.faq{margin-top:14px;border-top:1px solid var(--border)}
+.faq details{border-bottom:1px solid var(--border)}
+.faq summary{cursor:pointer;list-style:none;padding:14px 2px;font-weight:500;display:flex;justify-content:space-between;gap:12px;align-items:center;transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-size:20px;line-height:1;transition:transform .25s var(--ease),color .2s}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--accent)}
+.faq details>div{color:var(--muted);font-size:15px;margin:0 2px 16px}
+.faq details>div ul,.faq details>div ol{margin-top:6px}
+@media (hover:hover){.faq summary:hover{color:var(--accent)}}
+
+/* Phones. Nothing may be wider than the screen: button labels wrap, tables turn into stacked rows
+   (setting name above its description) instead of scrolling sideways, screenshots sit two-up. */
+@media (max-width:640px){
+  .ui,.dot{white-space:normal}
+  .note>div{min-width:0}
+  .title{padding-block:18px 24px}
+  .title p{font-size:16px}
+  .doc section{padding-top:32px}
+  .doc ol.steps>li{padding-left:38px}
+  .toc-m a{padding:9px 0}
+  .tbl{overflow-x:visible}
+  table{min-width:0;font-size:15px}
+  .tbl tr{display:block;padding:12px 14px;border-bottom:1px solid var(--border)}
+  .tbl tr:first-child{display:none}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{display:block;padding:0;border:0}
+  .tbl td:first-child{white-space:normal;margin-bottom:3px}
+  .tbl td+td{color:var(--muted)}
+  .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  figure{width:auto}
+  figcaption{padding:7px 10px}
+}
+@media (max-width:420px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .top{gap:.6rem;padding-block:14px}
+  .brand{gap:8px;min-width:0}
+  .brand b{font-size:17px;letter-spacing:1.5px}
+  .brand span{font-size:12px;white-space:nowrap}
+  .btn{font-size:13px;padding:.55em .95em}
+}
+/* Smallest phones: no room for the "User Manual" tag beside the logo — the eyebrow right below says it. */
+@media (max-width:350px){
+  .brand span{display:none}
+}
+/* Short landscape phones: the contents rail is already hidden; keep headings from eating the screen. */
+@media (max-height:480px) and (orientation:landscape){
+  .title h1{font-size:28px}
+  .title{padding-block:14px 18px}
+}
+
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+footer{padding-block:30px;border-top:1px solid var(--border)}
+footer p{font-size:12.5px;color:var(--faint);margin:0 0 6px}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap top">
+  <a class="brand" href="./"><b>KlustrKast</b><span>Terms of use</span></a>
+  <a class="btn btn-primary" href="https://forms.gle/VRF4mDtzG1sufM9z8" target="_blank" rel="noopener">Get the app</a>
+</div>
+
+<div class="wrap title">
+  <div class="eyebrow">Terms of use</div>
+  <h1>The terms for using KlustrKast and KlustrLink.</h1>
+  <p>Short and plain: ride safely, the apps only display information, and they come without a warranty.</p>
+  <div class="meta">Applies to KlustrKast and KlustrLink · Effective 1 December 2026</div>
+</div>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contents">
+    <b>Contents</b>
+    <ol id="toc">
+      <li><a href="#agree">These terms</a></li>
+      <li><a href="#access">Your access</a></li>
+      <li><a href="#safety">Ride safely</a></li>
+      <li><a href="#bike">Your motorcycle</a></li>
+      <li><a href="#keys">Your API keys and other services</a></li>
+      <li><a href="#use">Acceptable use</a></li>
+      <li><a href="#oss">Open-source software</a></li>
+      <li><a href="#warranty">No warranty</a></li>
+      <li><a href="#liability">Limitation of liability</a></li>
+      <li><a href="#end">Ending and changes</a></li>
+      <li><a href="#law">Governing law</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <main class="doc">
+    <details class="toc-m">
+      <summary>Contents</summary>
+      <ol>
+        <li><a href="#agree">These terms</a></li>
+        <li><a href="#access">Your access</a></li>
+        <li><a href="#safety">Ride safely</a></li>
+        <li><a href="#bike">Your motorcycle</a></li>
+        <li><a href="#keys">Your API keys and other services</a></li>
+        <li><a href="#use">Acceptable use</a></li>
+        <li><a href="#oss">Open-source software</a></li>
+        <li><a href="#warranty">No warranty</a></li>
+        <li><a href="#liability">Limitation of liability</a></li>
+        <li><a href="#end">Ending and changes</a></li>
+        <li><a href="#law">Governing law</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </details>
+
+    <section id="agree">
+      <h2><span class="n">1</span>These terms</h2>
+      <p>These terms apply to KlustrKast and KlustrLink (“the apps”), made by <b>GearGyani</b> (“we”, “us”). By signing in, you agree to them and to the <a href="privacy">Privacy policy</a>. If you don't agree, don't use the apps.</p>
+    </section>
+
+    <section id="access">
+      <h2><span class="n">2</span>Your access</h2>
+      <ul>
+        <li>The apps work only for invited accounts. Your access, including any trial period, is personal and can't be transferred.</li>
+        <li>An account can be used with at most two motorcycles.</li>
+        <li>We may suspend or end access if an account is shared, the app or its access checks are tampered with, or the apps are used against these terms.</li>
+        <li>If you paid for access, the price and the period it covers are what we agreed with you when you paid.</li>
+      </ul>
+    </section>
+
+    <section id="safety">
+      <h2><span class="n">3</span>Ride safely</h2>
+      <ul>
+        <li>Set your destination before you set off. Never handle your phone or the apps while riding.</li>
+        <li>Routes, maps, distances, arrival times, speed, fuel and other figures can be wrong, late or incomplete. They're suggestions only, not a guarantee that a road is safe, legal, open or passable.</li>
+        <li>Always watch the road, follow traffic laws and road signs, and use your own judgement. The apps are not a safety device.</li>
+      </ul>
+    </section>
+
+    <section id="bike">
+      <h2><span class="n">4</span>Your motorcycle</h2>
+      <ul>
+        <li>The apps only display information on your motorcycle's instrument cluster. They don't change the motorcycle's settings, software or behaviour.</li>
+        <li>They work only with the motorcycle models listed in the app. The maker can change its software at any time, which may stop the apps working.</li>
+        <li>The apps are independent. They aren't made, approved or supported by any vehicle manufacturer, so don't contact your dealer about them.</li>
+      </ul>
+    </section>
+
+    <section id="keys">
+      <h2><span class="n">5</span>Your API keys and other services</h2>
+      <p>If you add your own Google, TomTom or MapTiler key, requests made with it count against your account with that provider, and any charges are yours. Keep your keys private. The services the apps use have their own terms.</p>
+    </section>
+
+    <section id="use">
+      <h2><span class="n">6</span>Acceptable use</h2>
+      <p>Don't share your account, try to get around the apps' sign-in or access checks, or copy, sell or redistribute the apps.</p>
+    </section>
+
+    <section id="oss">
+      <h2><span class="n">7</span>Open-source software</h2>
+      <p>The apps include open-source software, fonts and map data under their own licences. These are listed in each app under <span class="ui">Settings → Open-source licences</span>, and those licences apply to those parts.</p>
+    </section>
+
+    <section id="warranty">
+      <h2><span class="n">8</span>No warranty</h2>
+      <p>The apps are provided “as is”, without warranty of any kind. They may contain bugs, and they may not work with every phone, motorcycle or software version.</p>
+    </section>
+
+    <section id="liability">
+      <h2><span class="n">9</span>Limitation of liability</h2>
+      <p>To the maximum extent the law allows, we aren't liable for any accident, injury, loss, fine or damage arising from using the apps. You use them at your own risk. Where liability can't be excluded, our total liability is limited to the amount you paid us for the apps in the 12 months before the claim.</p>
+    </section>
+
+    <section id="end">
+      <h2><span class="n">10</span>Ending and changes</h2>
+      <p>You can stop using the apps and delete your account at any time (see <a href="delete-account">Delete your account</a>). We may change these terms; we'll update the date at the top and announce significant changes in the app or on Instagram. Continuing to use the apps after a change means you accept it.</p>
+    </section>
+
+    <section id="law">
+      <h2><span class="n">11</span>Governing law</h2>
+      <p>These terms are governed by the laws of India, and disputes are subject to the jurisdiction of the courts of India.</p>
+    </section>
+
+    <section id="contact">
+      <h2><span class="n">12</span>Contact</h2>
+      <p><b>GearGyani</b> · <a href="mailto:hello.geargyani@gmail.com">hello.geargyani@gmail.com</a> · <a href="https://www.instagram.com/geargyani/" target="_blank" rel="noopener">@geargyani</a></p>
+    </section>
+  </main>
+</div>
+
+<div class="wrap">
+  <footer>
+    <p>KlustrKast and KlustrLink are independent projects by GearGyani. They are not affiliated with, endorsed by or sponsored by any vehicle manufacturer. Brand names belong to their owners.</p>
+    <p><a href="./">KlustrKast home</a> · <a href="manual">User Manual</a> · <a href="privacy">Privacy</a> · <a href="terms">Terms</a> · <a href="delete-account">Delete your account</a> · <a href="https://www.instagram.com/geargyani/" target="_blank" rel="noopener">@geargyani</a></p>
+  </footer>
+</div>
+
+<script>
+/* Highlight the section in view in the contents rail; close the phone contents after a tap. */
+(function(){
+  var links=Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        links.forEach(function(a){a.classList.remove('on');});
+        var a=map[e.target.id];if(a)a.classList.add('on');
+      });
+    },{rootMargin:'-10% 0px -75% 0px'});
+    Array.prototype.forEach.call(document.querySelectorAll('.doc section'),function(s){io.observe(s);});
+  }
+  var m=document.querySelector('.toc-m');
+  if(m)m.addEventListener('click',function(e){if(e.target.tagName==='A')m.open=false;});
+})();
+</script>
+</body>
+</html>
