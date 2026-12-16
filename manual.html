@@ -214,6 +214,7 @@ footer a{color:var(--muted)}
       <li><a href="#trouble">Troubleshooting</a></li>
       <li><a href="#know">Good to know</a></li>
       <li><a href="#rtr">RTR 4V riders</a></li>
+      <li><a href="#aa">Android Auto (beta)</a></li>
     </ol>
   </nav>
 
@@ -236,6 +237,7 @@ footer a{color:var(--muted)}
         <li><a href="#trouble">Troubleshooting</a></li>
         <li><a href="#know">Good to know</a></li>
         <li><a href="#rtr">RTR 4V riders</a></li>
+        <li><a href="#aa">Android Auto (beta)</a></li>
       </ol>
     </details>
 
@@ -388,7 +390,7 @@ footer a{color:var(--muted)}
       <h3>End navigation</h3>
       <p>Tap <span class="ui">End</span> in the app, or the <span class="ui">End</span> button on the navigation notification. Ending navigation doesn't disconnect the cluster. Switch <span class="dot">Cluster streaming</span> off for that.</p>
       <h3>Prefer Google Maps?</h3>
-      <p>If you navigate in Google Maps while streaming, KlustrKast passes its turn arrow and distance to the cluster. This needs notification access, and the cluster shows the arrow without the map.</p>
+      <p>If you navigate in Google Maps while streaming, KlustrKast passes its turn arrow and distance to the cluster. This needs notification access, and the cluster shows the arrow without the map. To put Google Maps' own map on the cluster, see <a href="#aa">Android Auto (beta)</a>.</p>
     </section>
 
     <section id="cluster">
@@ -429,15 +431,15 @@ footer a{color:var(--muted)}
       <h2><span class="n">09</span>Music &amp; calls</h2>
       <h3>Music</h3>
       <ul>
-        <li>Use the handlebar music buttons to play, pause and skip tracks. They work with your screen off. (An <a href="#rtr">RTR 4V</a> has no music buttons or music screen: the song always shows on the map bar.)</li>
+        <li>Use the handlebar music buttons to play, pause and skip tracks. They work with your screen off. (An <a href="#rtr">RTR 4V</a> has no music buttons or music screen: the song shows on the map bar.)</li>
         <li>With notification access granted, the buttons control whichever player is actually playing. Without it they still work, but may reach a different music app.</li>
-        <li>In <span class="ui">Settings → Music</span>, choose where the track shows: <span class="ui">On the cluster</span> (the bike's own music screen, map stays clear; the default) or <span class="ui">On the map bar</span> (along the bottom of the cluster map, needs notification access). The handlebar buttons work either way.</li>
+        <li>In <span class="ui">Settings → Music</span>, choose where the track shows: <span class="ui">On the cluster</span> (the bike's own music screen, map stays clear; the default) or <span class="ui">On the map bar</span> (along the bottom of the cluster map, needs notification access). Album art shows only with <span class="ui">On the cluster</span>. Choose <span class="ui">Don't show</span> to keep music off the cluster altogether: no track on the map and nothing on the bike's music screen. The handlebar buttons work with every choice.</li>
       </ul>
       <h3>Calls</h3>
       <ul>
         <li>Incoming calls show on the cluster with the caller's name. Use the handlebar joystick to accept or reject (on an <a href="#rtr">RTR 4V</a>, the Info switch). The map stays up.</li>
         <li>WhatsApp calls work too, and need notification access.</li>
-        <li>In <span class="ui">Settings → Calls</span>, choose <span class="ui">On the cluster</span> (joystick accept/reject; the default) or <span class="ui">On the map bar</span> (display only).</li>
+        <li>In <span class="ui">Settings → Calls</span>, choose <span class="ui">On the cluster</span> (joystick accept/reject; the default), <span class="ui">On the map bar</span> (display only) or <span class="ui">Don't show</span> (nothing about calls on the cluster or the app's map; your phone still rings as usual).</li>
       </ul>
     </section>
 
@@ -496,7 +498,8 @@ footer a{color:var(--muted)}
         <tr><td>Location source</td><td>Leave on <b>Fused + GPS (recommended)</b>. Try <i>GPS only</i> if the map jumps; try <i>Fused + GPS + Network</i> only if GPS won't lock on your phone. <i>Fused only</i> is the lightest on battery but can lag. Applies the next time navigation or streaming starts.</td></tr>
         <tr><td>Fuel stations</td><td>See <a href="#fuel">Fuel stops</a>.</td></tr>
         <tr><td>Map cache</td><td>Areas you ride through are stored (up to 400 MB, oldest dropped first) so they load without signal. <i>Clear map cache</i> frees the space.</td></tr>
-        <tr><td>Account</td><td>At the bottom of Settings: who's signed in and the app version. <span class="dot">Logout</span> signs you out.</td></tr>
+        <tr><td>About</td><td>Opens this manual, the <a href="privacy">privacy policy</a> and the open-source licences (the software, fonts and map data the app is built with).</td></tr>
+        <tr><td>Account</td><td>At the bottom of Settings: who's signed in and the app version. <span class="dot">Logout</span> signs you out. <span class="dot">Delete account</span> permanently deletes your account and everything the app stored on this phone; export your rides first if you want to keep them. See <a href="delete-account">Delete your account</a>.</td></tr>
       </table></div>
 
       <h3 id="keys">API keys</h3>
@@ -518,6 +521,7 @@ footer a{color:var(--muted)}
       <ul>
         <li>You get Google map tiles on the cluster and the phone, Google routes (Normal is a car route, 2W a two-wheeler route) with traffic, and Google place search. Google routes have no lane arrows.</li>
         <li>If Google refuses the key (wrong key, an API not turned on, or billing), the app tells you and uses MapTiler + TomTom until you change the key or the provider. If a single Google route or search fails, that one request uses MapTiler + TomTom instead.</li>
+        <li><span class="ui">Eco mode</span>, under the Google key, is on by default: the app fetches one Google tile and splits it to cover four, so the map uses about a quarter of the tile requests Google bills. Turn it off for a sharper map with more detail and smaller labels, at about four times the tile requests.</li>
         <li>Clearing the Google key puts the provider back to <span class="ui">MapTiler + TomTom</span>.</li>
       </ul>
 
@@ -607,7 +611,7 @@ footer a{color:var(--muted)}
       <h3>What's different on the RTR 4V</h3>
       <div class="tbl"><table>
         <tr><th>Feature</th><th>On the RTR 4V</th></tr>
-        <tr><td>Music</td><td>The cluster has no music screen, so the song and artist always show on the map bar along the bottom of the cluster. <span class="ui">Settings → Music</span> is fixed to <span class="ui">On the map bar</span>, and needs notification access to show the song. No album art is sent.</td></tr>
+        <tr><td>Music</td><td>The cluster has no music screen, so the song and artist show on the map bar along the bottom of the cluster. <span class="ui">Settings → Music</span> offers <span class="ui">On the map bar</span> (needs notification access to show the song) and <span class="ui">Don't show</span>. No album art is sent.</td></tr>
         <tr><td>Handlebar buttons</td><td>There's no joystick. The <b>Info switch</b> (left side) accepts, rejects and ends calls. The <b>Mode switch</b> (right side) changes the ride mode on the bike; KlustrKast doesn't use it. There are no music buttons, so control music from your phone or headset.</td></tr>
         <tr><td>Calls</td><td>Work as on the RTX: the caller's name shows on the cluster and the map stays up. Choose <span class="ui">On the cluster</span> in <span class="ui">Settings → Calls</span> to answer with the Info switch.</td></tr>
         <tr><td>Turn text</td><td>Next to the turn arrow the cluster shows its own short lines, such as staying on the same road or the turn direction close to the turn. That's how this cluster displays directions.</td></tr>
@@ -620,6 +624,62 @@ footer a{color:var(--muted)}
       <div class="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
         <div>If something doesn't behave as described here, <a href="#trouble">tell us</a> with your bike model and what happened.</div>
+      </div>
+    </section>
+
+    <section id="aa">
+      <h2><span class="n">16</span>Android Auto (beta)</h2>
+      <p>With <b>Android Auto</b> as the map provider, the cluster shows Google Maps itself: its map, route, traffic and rerouting. The cluster's own turn arrow and distance follow Google Maps' directions, and it keeps running with the phone locked in your pocket.</p>
+      <div class="note warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <div><b>Beta, in tester builds only for now.</b> In other builds the option is listed but the screen stays on <i>Waiting for Android Auto…</i>. Choose another map provider to go back to KlustrKast's own map.</div>
+      </div>
+      <h3>Set up (once)</h3>
+      <p>You need the Android Auto and Google Maps apps on your phone, both up to date. Do this while parked.</p>
+      <ol class="steps">
+        <li>In KlustrKast, open <span class="ui">Settings → Map provider</span> and choose <span class="ui">Android Auto</span>.</li>
+        <li>Open the <span class="ui">Map</span> tab. It says <i>Waiting for Android Auto…</i>. Tap <span class="ui">Open Android Auto settings</span>.</li>
+        <li>In Android Auto's settings, scroll to the bottom and tap <span class="ui">Version</span>. Then tap <span class="ui">Version and permission info</span> ten times, and tap <span class="ui">OK</span> on <i>Allow development settings?</i></li>
+        <li>Tap the <b>⋮</b> menu at the top right and choose <span class="ui">Start head unit server</span>. A notification shows while it's running.</li>
+        <li>Go back to KlustrKast. With <span class="dot">Cluster streaming</span> on, the Android Auto screen appears by itself in a couple of seconds.</li>
+      </ol>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div><b>Start the head unit server again whenever Android Auto restarts</b>: after the phone reboots, after Android Auto updates, or if you force-stop it. Steps 1 to 3 are once only. If your screens look different, Google describes <a href="https://developer.android.com/training/cars/testing#developer-mode" target="_blank" rel="noopener">developer mode</a> and the <a href="https://developer.android.com/training/cars/testing/dhu" target="_blank" rel="noopener">head unit server</a> on its developer site.</div>
+      </div>
+      <h3>Using it</h3>
+      <ul>
+        <li><b>On the bike:</b> switch <span class="dot">Cluster streaming</span> on as usual. Android Auto starts with it and stops with it.</li>
+        <li><b>Off the bike:</b> Android Auto stays paused while streaming is off, to save battery. Turn on the <span class="ui">AA</span> switch under the Android Auto screen to run it anyway.</li>
+        <li><b>Set a destination</b> by touching the Android Auto screen on your phone. Google Maps' own search and keyboard appear there.</li>
+        <li>The <b>sideways</b> button turns the Android Auto view on its side so it fills a portrait phone. Tap it again for upright.</li>
+        <li>The <b>crop</b> button chooses which part of the Android Auto screen goes to the cluster. It starts on the map area only. While adjusting, the map button resets it.</li>
+      </ul>
+      <h3>What's different in this mode</h3>
+      <div class="tbl"><table>
+        <tr><th>Feature</th><th>With Android Auto as the map provider</th></tr>
+        <tr><td>Cluster widgets</td><td>One readout floats mid-right over the map: <span class="ui">Widget 1</span> under <span class="ui">Settings → Cluster widgets</span>. Set it to <span class="ui">None</span> for a clear map. Your phone's battery level shows at the bottom right.</td></tr>
+        <tr><td>Voice guidance</td><td>Google Maps' spoken directions are silent in this mode.</td></tr>
+        <tr><td>Fuel stops and routes</td><td>The map is Google's, so KlustrKast's fuel-stop markers, route line and route preview aren't drawn on the cluster.</td></tr>
+        <tr><td>Music and calls</td><td>There's no map bar, so a song or caller set to <span class="ui">On the map bar</span> won't show. Choose <span class="ui">On the cluster</span> in <span class="ui">Settings → Music</span> and <span class="ui">Settings → Calls</span>.</td></tr>
+        <tr><td>Smoothness</td><td>The cluster map updates four times a second. Android Auto sends a new picture only when something on screen changes, so a still map can look frozen until you move.</td></tr>
+        <tr><td>Battery and heat</td><td>Higher than with KlustrKast's own map, because Android Auto draws a full car screen in the background.</td></tr>
+      </table></div>
+      <h3>If it doesn't connect</h3>
+      <div class="faq">
+        <details><summary>It stays on "Waiting for Android Auto…"</summary><div>
+          <ol>
+            <li>Check the head unit server's notification is showing. If it isn't, start the server again (step 4).</li>
+            <li>Off the bike, check the <b>AA</b> switch is on.</li>
+            <li>Still waiting? In Android Auto's ⋮ menu choose <b>Stop head unit server</b>, then <b>Start head unit server</b>.</li>
+          </ol>
+        </div></details>
+        <details><summary>There's no ⋮ menu, or no "Start head unit server"</summary><div>
+          Developer mode isn't on yet. Repeat step 3.
+        </div></details>
+        <details><summary>The cluster shows Android Auto's side bar, or the map is cut off</summary><div>
+          Tap the crop button, then the map button to reset it.
+        </div></details>
       </div>
     </section>
   </main>
