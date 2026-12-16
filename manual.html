@@ -513,11 +513,19 @@ footer a{color:var(--muted)}
 
       <h3 id="google">Google maps (optional)</h3>
       <p>If you prefer Google's maps, you can use your own Google Maps Platform key. Google bills your Google account for every map tile, route and search, so check their pricing first.</p>
+      <p>The app uses three Google services. All three must be turned on in the Google Cloud project your key belongs to, and that project needs billing set up.</p>
+      <div class="tbl"><table>
+        <tr><th>Turn on in Google Cloud</th><th>What the app uses it for</th></tr>
+        <tr><td>Map Tiles API</td><td>The map itself, on the phone and the cluster. This is the one most often missed: it isn't switched on with the usual Maps services.</td></tr>
+        <tr><td>Routes API</td><td>Routes, traffic and your arrival time.</td></tr>
+        <tr><td>Places API (New)</td><td>Destination search and place details. It must be the one named <b>(New)</b>; the older <i>Places API</i> doesn't work with the app.</td></tr>
+      </table></div>
       <ol class="steps">
-        <li>In Google Cloud, turn on <b>Map Tiles API</b>, <b>Routes API</b> and <b>Places API (New)</b>, with billing. Restrict the key to those APIs (not to an Android app).</li>
+        <li>In Google Cloud, set up billing and turn on the three services above. You can restrict the key to those three services, but don't restrict it to an Android app, or Google refuses the app's requests.</li>
         <li>In <span class="ui">Settings → API keys → Google Maps key</span>, paste the key and tap <span class="ui">Save</span>.</li>
         <li>In <span class="ui">Settings → Map provider</span>, choose <span class="ui">Google</span>. Reopen the map or restart streaming.</li>
       </ol>
+      <p>If you change anything in Google Cloud later, save the key again in <span class="ui">Settings → API keys → Google Maps key</span>. That makes the app try Google again.</p>
       <ul>
         <li>You get Google map tiles on the cluster and the phone, Google routes (Normal is a car route, 2W a two-wheeler route) with traffic, and Google place search. Google routes have no lane arrows.</li>
         <li>If Google refuses the key (wrong key, an API not turned on, or billing), the app tells you and uses MapTiler + TomTom until you change the key or the provider. If a single Google route or search fails, that one request uses MapTiler + TomTom instead.</li>
