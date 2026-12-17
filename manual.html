@@ -508,7 +508,7 @@ footer a{color:var(--muted)}
         <tr><th>Key</th><th>What it gives you</th></tr>
         <tr><td>MapTiler key</td><td>Detailed maps and the <span class="ui">Map style</span> choices. Free at cloud.maptiler.com (<a href="#maptiler">step-by-step guide</a>). Without it, maps use the basic OpenFreeMap tiles.</td></tr>
         <tr><td>TomTom key</td><td>TomTom routing, live traffic and richer place search. Free at developer.tomtom.com (20,000 requests a month). Without it, or when it runs out, routing falls back to free open routers and search to OpenStreetMap.</td></tr>
-        <tr><td>Google Maps key</td><td>Lets you choose Google under <span class="ui">Map provider</span>. See below.</td></tr>
+        <tr><td>Google Maps key</td><td>Lets you choose Google under <span class="ui">Map provider</span>. See <a href="#google">Google maps</a> below, with a <a href="#google-key">step-by-step guide</a>.</td></tr>
       </table></div>
 
       <h3 id="google">Google maps (optional)</h3>
@@ -520,12 +520,38 @@ footer a{color:var(--muted)}
         <tr><td>Routes API</td><td>Routes, traffic and your arrival time.</td></tr>
         <tr><td>Places API (New)</td><td>Destination search and place details. It must be the one named <b>(New)</b>; the older <i>Places API</i> doesn't work with the app.</td></tr>
       </table></div>
+      <h3 id="google-key">Get a Google key, step by step</h3>
+      <p>Allow about fifteen minutes, once. A computer is easier than a phone, because Google Cloud's pages are built for a large screen. You need a Google account and a payment method: Google asks for one when you set up billing, even if you stay inside its free monthly amounts.</p>
       <ol class="steps">
-        <li>In Google Cloud, set up billing and turn on the three services above. You can restrict the key to those three services, but don't restrict it to an Android app, or Google refuses the app's requests.</li>
-        <li>In <span class="ui">Settings → API keys → Google Maps key</span>, paste the key and tap <span class="ui">Save</span>.</li>
-        <li>In <span class="ui">Settings → Map provider</span>, choose <span class="ui">Google</span>. Reopen the map or restart streaming.</li>
+        <li><b>Open Google Cloud.</b> In KlustrKast, open <span class="ui">Settings → API keys → Google Maps key</span> and tap <span class="ui">Get a key</span>, or go to <a href="https://console.cloud.google.com/google/maps-apis/credentials" target="_blank" rel="noopener">console.cloud.google.com/google/maps-apis/credentials</a> on a computer. Sign in with your Google account and accept Google Cloud's terms if it asks.</li>
+        <li><b>Create a project.</b> A project is the folder your key lives in. When Google asks you to select a project, choose <span class="ui">Create Project</span> (it may be labelled <span class="ui">New project</span>), name it <i>KlustrKast</i> and create it. If you already have a project you want to use, select that one instead.</li>
+        <li><b>Set up billing.</b> Open the <a href="https://console.cloud.google.com/billing" target="_blank" rel="noopener">Billing page</a> and select your project. If it has no billing account yet, choose <span class="ui">Manage Billing Accounts</span>, create one and add your payment method, then link it to the project. Without billing, Google refuses every request from the app.</li>
+        <li><b>Turn on the three services.</b> Open each link below with your project selected and tap <span class="ui">Enable</span>. If the button says <span class="ui">Manage</span>, that service is already on.
+          <ul>
+            <li><a href="https://console.cloud.google.com/apis/library/tile.googleapis.com" target="_blank" rel="noopener">Map Tiles API</a></li>
+            <li><a href="https://console.cloud.google.com/apis/library/routes.googleapis.com" target="_blank" rel="noopener">Routes API</a></li>
+            <li><a href="https://console.cloud.google.com/apis/library/places.googleapis.com" target="_blank" rel="noopener">Places API (New)</a></li>
+          </ul>
+        </li>
+        <li><b>Create the key.</b> Go to <span class="ui">Google Maps Platform → Keys &amp; Credentials</span> (the page from step 1). Tap <span class="ui">Create credentials</span>, then <span class="ui">API key</span>. In the <span class="ui">Create API key</span> panel, open the <span class="ui">Select API restrictions</span> list and make sure <b>Map Tiles API</b>, <b>Routes API</b> and <b>Places API (New)</b> are ticked. You can untick everything else. Tap <span class="ui">Create</span>.</li>
+        <li><b>Copy the key.</b> The panel shows your new key, a long code that starts with <i>AIza</i>. Copy it. To see it again later, tap <span class="ui">Show key</span> next to it on the <span class="ui">Keys &amp; Credentials</span> page.</li>
+        <li><b>Leave the application restriction alone.</b> If you open the key to edit it, don't set an application restriction (<span class="ui">Android apps</span>, <span class="ui">Websites</span>, <span class="ui">IP addresses</span> or <span class="ui">iOS apps</span>). With any of those set, Google refuses the app's requests. Restricting the key to the three services, as in step 5, is fine and is what Google recommends.</li>
+        <li><b>Save it in KlustrKast.</b> Go back to <span class="ui">Settings → API keys → Google Maps key</span>, paste the key and tap <span class="ui">Save</span>.</li>
+        <li><b>Choose Google.</b> In <span class="ui">Settings → Map provider</span>, choose <span class="ui">Google</span>. Reopen the map or restart streaming.</li>
       </ol>
-      <p>If you change anything in Google Cloud later, save the key again in <span class="ui">Settings → API keys → Google Maps key</span>. That makes the app try Google again.</p>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div><b>Give Google a few minutes.</b> A service you've just turned on can take a few minutes to start working. If the app says Google refused the key straight after setup, wait a little, then save the key again in <span class="ui">Settings → API keys → Google Maps key</span>. Saving it makes the app try Google again, so do the same after any later change in Google Cloud.</div>
+      </div>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div><b>What it costs.</b> Google gives each service a free amount every month, for example 100,000 map tile requests, and charges your payment method for anything beyond that. The free amounts start again on the 1st of each month. A new Google Cloud account also starts with a free trial. Prices and free amounts are Google's and can change, so check <a href="https://developers.google.com/maps/billing-and-pricing/overview" target="_blank" rel="noopener">Google's pricing page</a>. <a href="#metrics">Metrics</a> shows how many requests this phone has made.</div>
+      </div>
+      <div class="note warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <div><b>Keep your key to yourself.</b> Anyone who has it can run up charges on your Google account. KlustrKast keeps it on your phone only and hides it on screen; the eye icon shows it. Don't post screenshots with the key visible. If it ever gets out, delete it on the <span class="ui">Keys &amp; Credentials</span> page and create a new one.</div>
+      </div>
+      <h3>With Google as the map provider</h3>
       <ul>
         <li>You get Google map tiles on the cluster and the phone, Google routes (Normal is a car route, 2W a two-wheeler route) with traffic, and Google place search. Google routes have no lane arrows.</li>
         <li>If Google refuses the key (wrong key, an API not turned on, or billing), the app tells you and uses MapTiler + TomTom until you change the key or the provider. If a single Google route or search fails, that one request uses MapTiler + TomTom instead.</li>
