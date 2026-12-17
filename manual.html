@@ -203,6 +203,7 @@ footer a{color:var(--muted)}
       <li><a href="#install">Install &amp; sign in</a></li>
       <li><a href="#setup">First-time setup</a></li>
       <li><a href="#maptiler">Detailed maps (MapTiler)</a></li>
+      <li><a href="#google">Google maps (your own key)</a></li>
       <li><a href="#connect">Connect to your bike</a></li>
       <li><a href="#navigate">Navigate</a></li>
       <li><a href="#cluster">Your cluster screen</a></li>
@@ -226,6 +227,7 @@ footer a{color:var(--muted)}
         <li><a href="#install">Install &amp; sign in</a></li>
         <li><a href="#setup">First-time setup</a></li>
         <li><a href="#maptiler">Detailed maps (MapTiler)</a></li>
+        <li><a href="#google">Google maps (your own key)</a></li>
         <li><a href="#connect">Connect to your bike</a></li>
         <li><a href="#navigate">Navigate</a></li>
         <li><a href="#cluster">Your cluster screen</a></li>
@@ -248,7 +250,7 @@ footer a{color:var(--muted)}
         <li>An Android phone running <b>Android 12 or newer</b>.</li>
         <li>The Google account you registered with on the sign-up form.</li>
         <li>Mobile data for planning routes and loading maps. Areas you've already ridden through are kept on the phone and load without signal.</li>
-        <li>Optional: your own free MapTiler and TomTom keys for sharper maps, traffic and better arrival times, or your own Google key if you prefer Google maps. See <a href="#keys">API keys</a>.</li>
+        <li>Optional: your own free MapTiler and TomTom keys for sharper maps, traffic and better arrival times, or your own Google key if you prefer Google maps. See <a href="#maptiler">Detailed maps</a>, <a href="#google">Google maps</a> and <a href="#keys">API keys</a>.</li>
       </ul>
       <div class="note warn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
@@ -332,186 +334,8 @@ footer a{color:var(--muted)}
       <p class="lead-in">To go back to the free basic maps, clear the box and tap <span class="ui">Save</span>.</p>
     </section>
 
-    <section id="connect">
-      <h2><span class="n">05</span>Connect to your bike</h2>
-      <ol class="steps">
-        <li>Turn the bike's ignition on. Make sure <b>Bluetooth and Wi‑Fi</b> are on in your phone.</li>
-        <li>On the <span class="dot">Map</span> tab, switch on <span class="dot">Cluster streaming</span> at the top.</li>
-        <li>The first time, Android asks whether to connect to the bike's Wi‑Fi. Accept it.</li>
-        <li>Wait for the three moving dots to change to <span class="dot">Active</span>. The cluster then switches from its normal view to KlustrKast.</li>
-        <li>Lock your phone and put it away. Streaming keeps running with the screen off.</li>
-      </ol>
-      <h3>Things to know</h3>
-      <ul>
-        <li><b>Your bike is remembered.</b> The first cluster you connect to becomes your bike, and the app ignores other clusters nearby. That's <span class="ui">Only connect to my motorcycle</span> in <span class="ui">Settings → My motorcycle</span>, on by default.</li>
-        <li><b>Starting navigation switches streaming on for you.</b> You don't have to flip the switch first.</li>
-        <li><b>The cluster shows the map only while you're navigating in KlustrKast.</b> Otherwise it shows your <a href="#cluster">idle wallpaper</a> with your widgets and music.</li>
-        <li><b>If the link drops,</b> the app reconnects on its own. After 5 minutes without finding the bike it stops and shows a <span class="ui">Cluster not found</span> notification. Tap it to try again.</li>
-        <li><b>To stop,</b> switch <span class="dot">Cluster streaming</span> off. If you only turn the ignition off, the app looks for the bike for up to 5 minutes and then stops by itself.</li>
-      </ul>
-      <p>Changing bikes? Go to <span class="ui">Settings → My motorcycle → Forget this motorcycle</span>, then connect to the new one.</p>
-    </section>
-
-    <section id="navigate">
-      <h2><span class="n">06</span>Navigate</h2>
-      <h3>Choose a destination</h3>
-      <ul>
-        <li><b>Search:</b> type at least 3 letters in <span class="ui">Where to?</span> and pick a result. Recent places appear when you tap the box; tap the × on one to remove it, or long-press the × in the search box to clear them all.</li>
-        <li><b>Long-press the map:</b> hold a spot briefly and release to drop a pin there.</li>
-        <li><b>Share from Google Maps:</b> in Google Maps tap <span class="ui">Share</span> and choose KlustrKast. The place opens as a route preview.</li>
-        <li><b>Home and Office:</b> tap the <span class="ui">Home</span> or <span class="ui">Office</span> chip under the search box.</li>
-      </ul>
-      <h3>Save Home and Office</h3>
-      <p>Press and hold the spot on the map for <b>3 seconds</b>. In <span class="ui">Save this place</span>, choose <span class="ui">Home</span> or <span class="ui">Office</span>. To change one later, hold the new spot and save again.</p>
-
-      <h3>Pick a route and go</h3>
-      <ol class="steps">
-        <li>The preview lists up to three routes: <span class="ui">Fastest</span>, then alternatives labelled by how much longer they take, such as <span class="ui">+5 min</span>. Each shows time, distance and arrival time.</li>
-        <li>Tap a card to select that route. It's highlighted on the map.</li>
-        <li>To change how this trip is planned, tap <span class="ui">Normal</span> or <span class="ui">2W</span> above the routes. 2W avoids roads motorcycles aren't allowed on. The routes are planned again when you switch.</li>
-        <li>Tap <span class="ui">Start navigation</span>.</li>
-      </ol>
-      <p class="lead-in">If no MapTiler key is set, <span class="ui">Start navigation</span> first shows <span class="ui">Add a MapTiler key</span>. Paste your key and tap <span class="ui">Save &amp; start</span>, or tap <span class="ui">Continue without</span> to ride on the basic map.</p>
-      <div class="figs">
-        <figure><img src="screenshots/map.png?v=20261115" alt="Map tab with cluster streaming switch, search box, Home and Office" loading="lazy"><figcaption>Map tab</figcaption></figure>
-        <figure><img src="screenshots/route.png?v=20261116" alt="Route preview with fastest and alternative routes" loading="lazy"><figcaption>Choose your route</figcaption></figure>
-      </div>
-
-      <h3>While riding</h3>
-      <ul>
-        <li>The phone shows the next turn, distance and road name at the top, with your speed and arrival time at the bottom. The cluster shows the map with the turn arrow and distance.</li>
-        <li>If you leave the route, it reroutes automatically.</li>
-        <li>With <a href="#settings">live traffic</a> on, slow stretches of your route are drawn in amber, and jams or closed roads in red, on the phone and the cluster.</li>
-        <li>If you move the map by hand, tap <span class="ui">Re-center</span> to follow your position again.</li>
-        <li>When you arrive, the banner shows <span class="ui">Location reached</span>.</li>
-      </ul>
-      <h3>Voice guidance</h3>
-      <p>While navigating, tap the speaker button to open <span class="ui">Voice guidance</span>, and under <span class="ui">Announcements</span> choose <span class="ui">Off</span>, <span class="ui">Alerts</span> (speaks once at the turn) or <span class="ui">Full</span> (an early heads-up plus a reminder at the turn). Picking Alerts or Full plays a short sample. It starts on Full. Voice works with the screen off and lowers your music while it speaks.</p>
-      <h3>End navigation</h3>
-      <p>Tap <span class="ui">End</span> in the app, or the <span class="ui">End</span> button on the navigation notification. Ending navigation doesn't disconnect the cluster. Switch <span class="dot">Cluster streaming</span> off for that.</p>
-      <h3>Prefer Google Maps?</h3>
-      <p>If you navigate in Google Maps while streaming, KlustrKast passes its turn arrow and distance to the cluster. This needs notification access, and the cluster shows the arrow without the map. To put Google Maps' own map on the cluster, see <a href="#aa">Android Auto (beta)</a>.</p>
-    </section>
-
-    <section id="cluster">
-      <h2><span class="n">07</span>Your cluster screen</h2>
-      <p>These are under <span class="ui">Settings → Cluster</span>.</p>
-      <div class="tbl"><table>
-        <tr><th>Setting</th><th>What it does</th></tr>
-        <tr><td>Cluster stream</td><td><b>Frame rate</b>: <i>Low (4 fps)</i> to start with, <i>Medium (9 fps)</i> or <i>High (15 fps)</i>. Higher is smoother but uses more battery and heat; it changes straight away. <b>Map view</b>: <i>Speed-based (auto)</i> to start with, which zooms out on highways and in near turns, or a fixed <i>Zoom 13</i> to <i>Zoom 17</i>. <b>Map tilt</b>: 0° is flat, up to 60° for a 3D forward view (45° to start with).</td></tr>
-        <tr><td>Show road details</td><td>In the <span class="ui">Cluster stream</span> card. Off gives a distraction-free map with a plain arrow: no road name, turn distance or turn arrows.</td></tr>
-        <tr><td>Cluster widgets</td><td>Up to four live readouts beside the map, two per side: Widgets 1 and 2 on the right, 3 and 4 on the left. Choose from RPM, Voltage, Throttle %, Fuel % (beta), GPS Speed, Altitude, Fuel Economy (beta), Odometer and Range (km), or None. It starts with RPM and Voltage on the right.</td></tr>
-        <tr><td>Dark mode</td><td>For the cluster map only; the app and the phone map follow your phone's own dark mode. <i>Auto (match bike)</i> follows the bike's own day/night display, which the cluster's light sensor switches. Or choose <i>Never</i>, <i>Forever</i>, or <i>Custom</i> and set the <i>From</i> and <i>To</i> hours.</td></tr>
-        <tr><td>Idle wallpaper</td><td>What the cluster shows when you're not navigating. Pick a photo and drag to frame it, or use an animated GIF.</td></tr>
-      </table></div>
-      <div class="figs">
-        <figure><img src="screenshots/widgets.png?v=20261116" alt="Cluster widget options" loading="lazy"><figcaption>Cluster widgets</figcaption></figure>
-        <figure><img src="screenshots/wallpaper.png?v=20261116" alt="Idle wallpaper setting" loading="lazy"><figcaption>Idle wallpaper</figcaption></figure>
-        <figure><img src="screenshots/dark.png?v=20261116" alt="App in dark mode" loading="lazy"><figcaption>Dark map</figcaption></figure>
-      </div>
-      <ul>
-        <li>A GIF wallpaper must already be 416 × 320 pixels. It plays as-is, and uses more battery than a still photo. To go easy on the cluster it always plays at Low (4 fps), whatever frame rate you picked in <span class="ui">Cluster stream</span> (the map keeps your setting).</li>
-        <li>Fuel % and Fuel Economy are marked beta, and Throttle % is still being verified, so treat those readings as approximate.</li>
-      </ul>
-    </section>
-
-    <section id="fuel">
-      <h2><span class="n">08</span>Fuel stops</h2>
-      <ul>
-        <li><b>Any time:</b> tap the fuel-pump button on the map to show petrol pumps on the phone and the cluster. Tap again to hide them. With a route active, it shows pumps ahead on your route.</li>
-        <li><b>Automatically when low:</b> when the bike's fuel drops to the level you set, pump markers appear on the cluster by themselves.</li>
-      </ul>
-      <p>Set this up in <span class="ui">Settings → Fuel stations</span>: <span class="ui">Show pumps when low</span> and its slider for the low-fuel level (30% to start with; the markers clear again once the tank is back above a higher level, shown under the switch), your <span class="ui">Preferred brands</span> (Bharat Petroleum to start with), and <span class="ui">Always show on cluster</span> if you want pumps visible on the cluster all the time. If none of your preferred brands are nearby, all pumps are shown so you're never stuck.</p>
-      <div class="figs">
-        <figure><img src="screenshots/fuel.png?v=20261116" alt="Fuel stations settings" loading="lazy"><figcaption>Fuel stations</figcaption></figure>
-      </div>
-    </section>
-
-    <section id="media">
-      <h2><span class="n">09</span>Music &amp; calls</h2>
-      <h3>Music</h3>
-      <ul>
-        <li>Use the handlebar music buttons to play, pause and skip tracks. They work with your screen off. (An <a href="#rtr">RTR 4V</a> has no music buttons or music screen: the song shows on the map bar.)</li>
-        <li>With notification access granted, the buttons control whichever player is actually playing. Without it they still work, but may reach a different music app.</li>
-        <li>In <span class="ui">Settings → Music</span>, choose where the track shows: <span class="ui">On the cluster</span> (the bike's own music screen, map stays clear; the default) or <span class="ui">On the map bar</span> (along the bottom of the cluster map, needs notification access). Album art shows only with <span class="ui">On the cluster</span>. Choose <span class="ui">Don't show</span> to keep music off the cluster altogether: no track on the map and nothing on the bike's music screen. The handlebar buttons work with every choice.</li>
-      </ul>
-      <h3>Calls</h3>
-      <ul>
-        <li>Incoming calls show on the cluster with the caller's name. Use the handlebar joystick to accept or reject (on an <a href="#rtr">RTR 4V</a>, the Info switch). The map stays up.</li>
-        <li>WhatsApp calls work too, and need notification access.</li>
-        <li>In <span class="ui">Settings → Calls</span>, choose <span class="ui">On the cluster</span> (joystick accept/reject; the default), <span class="ui">On the map bar</span> (display only) or <span class="ui">Don't show</span> (nothing about calls on the cluster or the app's map; your phone still rings as usual).</li>
-      </ul>
-    </section>
-
-    <section id="rides">
-      <h2><span class="n">10</span>Rides</h2>
-      <p>Rides record automatically whenever you're navigating or streaming to the cluster, including when the cluster is just showing your wallpaper. There's nothing to start or stop: the ride is saved when your session ends. Very short trips (under about 500 m), and sessions where the bike stayed parked, aren't kept.</p>
-      <h3>Look back at a ride</h3>
-      <p>Open the <span class="dot">Rides</span> tab and tap a ride to see its route, distance, duration, speeds and elevation. With the cluster connected you also get odometer, fuel used, economy and RPM, plus charts you can tap to enlarge.</p>
-      <div class="figs">
-        <figure><img src="screenshots/rides.png?v=20261115" alt="Rides list" loading="lazy"><figcaption>Your rides</figcaption></figure>
-        <figure><img src="screenshots/detail.png?v=20261115" alt="Ride detail with route map and stats" loading="lazy"><figcaption>Ride detail</figcaption></figure>
-        <figure><img src="screenshots/share.png?v=20261115" alt="Share ride card composer" loading="lazy"><figcaption>Share card</figcaption></figure>
-      </div>
-      <h3>Manage rides</h3>
-      <ul>
-        <li><b>Rename:</b> open a ride and tap the pencil. <span class="ui">Settings → Ride tracking → Re-name existing rides by area</span> names your saved rides after the area they were in.</li>
-        <li><b>Merge:</b> long-press a ride, select the others, then tap <span class="ui">Merge</span>. The originals are kept.</li>
-        <li><b>Delete:</b> tap the bin, then confirm.</li>
-        <li><b>Back up or move phones:</b> on the Rides tab tap ⋮, then <span class="ui">Export rides…</span> to save a file, and <span class="ui">Import rides…</span> on the new phone.</li>
-      </ul>
-      <div class="note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        <div><b>Deleting is permanent.</b> The app asks you to confirm before deleting a ride, and before <span class="ui">Settings → Ride tracking → Clear ride history</span> removes all of them. Export first if you want a copy.</div>
-      </div>
-      <h3>Share a ride to Instagram</h3>
-      <ol class="steps">
-        <li>Open a ride and tap the share icon.</li>
-        <li>Shape the card with the four tabs: <span class="ui">Image</span> (add your own photo), <span class="ui">Style</span> (layout, font, <span class="ui">Panel</span>: Light, Glass or Map, and <span class="ui">Story 9:16</span> or <span class="ui">Square 1:1</span>), <span class="ui">Stats</span> (which numbers to show) and <span class="ui">Route</span> (line colour).</li>
-        <li>Drag to move and pinch to resize in the preview.</li>
-        <li>Tap <span class="ui">Instagram</span> to open it as a Story (the button shows when Instagram is installed), or <span class="ui">Download</span> to save it to your photos.</li>
-      </ol>
-      <p class="lead-in"><span class="ui">Hide start &amp; end</span> (on by default, under Route) trims about 200 m off each end, so the card doesn't reveal your home or workplace.</p>
-      <p class="lead-in">To stop recording, turn off <span class="ui">Settings → Ride tracking → Log my rides</span>. Past rides stay.</p>
-    </section>
-
-    <section id="widgets">
-      <h2><span class="n">11</span>Widgets &amp; shortcuts</h2>
-      <p>Add these from your phone's home screen: long-press an empty area, choose <span class="ui">Widgets</span>, and find KlustrKast.</p>
-      <div class="tbl"><table>
-        <tr><th>Widget</th><th>What it does</th></tr>
-        <tr><td>Control</td><td>One button that switches cluster streaming on or off. Grey is off, orange is connecting, green is streaming.</td></tr>
-        <tr><td>Quick</td><td>The same streaming button, plus <b>Home</b> and <b>Office</b>. Those open the app and start navigating straight away on the fastest route.</td></tr>
-      </table></div>
-      <p>You can also long-press the KlustrKast app icon for <span class="ui">Navigate Home</span> and <span class="ui">Navigate to Office</span>. Both need Home and Office <a href="#navigate">saved</a> first.</p>
-    </section>
-
-    <section id="settings">
-      <h2><span class="n">12</span>Other settings</h2>
-      <p>Most of these are under <span class="ui">Settings → Navigation &amp; maps</span>.</p>
-      <div class="tbl"><table>
-        <tr><th>Setting</th><th>What it does</th></tr>
-        <tr><td>Map provider</td><td><b>MapTiler + TomTom</b> (the default) or <b>Google</b>, which uses your own Google key for maps, routes and search. See <a href="#google">Google maps</a> below. Reopen the map or restart streaming to apply.</td></tr>
-        <tr><td>Map style</td><td>The look of the map on phone and cluster (Streets, Outdoor, Topo, Satellite and more). Needs a MapTiler key; without one the app uses a basic free map. A dark version switches in at night; styles marked <b>*</b> (Satellite and Hybrid) have none, so they stay light at night. With the Google provider the choices are Roadmap, Satellite * and Hybrid (satellite) *. Reopen the map or restart streaming to apply. Satellite styles use more data.</td></tr>
-        <tr><td>Live traffic</td><td>Needs a TomTom key, or Google as the map provider. Slow stretches of your route are drawn in amber, and jams or closed roads in red. Traffic is counted in your arrival time, which is updated every 20 minutes while you navigate. Your route and turn instructions don't change. Turn <i>Show traffic</i> off to plan the route once and keep it as it is.</td></tr>
-        <tr><td>Route guidance</td><td><b>Normal guidance</b> is quicker to plan and includes lane guidance. <b>2W guidance</b> avoids roads motorcycles aren't allowed on, such as some expressways. Switch to 2W only if Normal sends you down a road you can't ride. It applies to the next route you plan (or the next reroute). You can also switch for a single trip on the route preview.</td></tr>
-        <tr><td>Location source</td><td>Leave on <b>Fused + GPS (recommended)</b>. Try <i>GPS only</i> if the map jumps; try <i>Fused + GPS + Network</i> only if GPS won't lock on your phone. <i>Fused only</i> is the lightest on battery but can lag. Applies the next time navigation or streaming starts.</td></tr>
-        <tr><td>Fuel stations</td><td>See <a href="#fuel">Fuel stops</a>.</td></tr>
-        <tr><td>Map cache</td><td>Areas you ride through are stored (up to 400 MB, oldest dropped first) so they load without signal. <i>Clear map cache</i> frees the space.</td></tr>
-        <tr><td>About</td><td>Opens this manual, the <a href="privacy">privacy policy</a> and the open-source licences (the software, fonts and map data the app is built with).</td></tr>
-        <tr><td>Account</td><td>At the bottom of Settings: who's signed in and the app version. <span class="dot">Logout</span> signs you out. <span class="dot">Delete account</span> permanently deletes your account and everything the app stored on this phone; export your rides first if you want to keep them. See <a href="delete-account">Delete your account</a>.</td></tr>
-      </table></div>
-
-      <h3 id="keys">API keys</h3>
-      <p>Optional. The <span class="ui">API keys</span> section has a card for each key: paste it, tap <span class="ui">Save</span>, or tap <span class="ui">Get a key</span> to open the provider's site. Keys are stored on this phone only. Reopen the map or restart streaming to apply. The app works without them, on free open maps and routing.</p>
-      <div class="tbl"><table>
-        <tr><th>Key</th><th>What it gives you</th></tr>
-        <tr><td>MapTiler key</td><td>Detailed maps and the <span class="ui">Map style</span> choices. Free at cloud.maptiler.com (<a href="#maptiler">step-by-step guide</a>). Without it, maps use the basic OpenFreeMap tiles.</td></tr>
-        <tr><td>TomTom key</td><td>TomTom routing, live traffic and richer place search. Free at developer.tomtom.com (20,000 requests a month). Without it, or when it runs out, routing falls back to free open routers and search to OpenStreetMap.</td></tr>
-        <tr><td>Google Maps key</td><td>Lets you choose Google under <span class="ui">Map provider</span>. See <a href="#google">Google maps</a> below, with a <a href="#google-key">step-by-step guide</a>.</td></tr>
-      </table></div>
-
-      <h3 id="google">Google maps (optional)</h3>
+    <section id="google">
+      <h2><span class="n">05</span>Google maps (your own key)</h2>
       <p>If you prefer Google's maps, you can use your own Google Maps Platform key. Google bills your Google account for every map tile, route and search, so check their pricing first.</p>
       <p>The app uses three Google services. All three must be turned on in the Google Cloud project your key belongs to, and that project needs billing set up.</p>
       <div class="tbl"><table>
@@ -558,13 +382,193 @@ footer a{color:var(--muted)}
         <li><span class="ui">Eco mode</span>, under the Google key, is on by default: the app fetches one Google tile and splits it to cover four, so the map uses about a quarter of the tile requests Google bills. Turn it off for a sharper map with more detail and smaller labels, at about four times the tile requests.</li>
         <li>Clearing the Google key puts the provider back to <span class="ui">MapTiler + TomTom</span>.</li>
       </ul>
+    </section>
+
+    <section id="connect">
+      <h2><span class="n">06</span>Connect to your bike</h2>
+      <ol class="steps">
+        <li>Turn the bike's ignition on. Make sure <b>Bluetooth and Wi‑Fi</b> are on in your phone.</li>
+        <li>On the <span class="dot">Map</span> tab, switch on <span class="dot">Cluster streaming</span> at the top.</li>
+        <li>The first time, Android asks whether to connect to the bike's Wi‑Fi. Accept it.</li>
+        <li>Wait for the three moving dots to change to <span class="dot">Active</span>. The cluster then switches from its normal view to KlustrKast.</li>
+        <li>Lock your phone and put it away. Streaming keeps running with the screen off.</li>
+      </ol>
+      <h3>Things to know</h3>
+      <ul>
+        <li><b>Your bike is remembered.</b> The first cluster you connect to becomes your bike, and the app ignores other clusters nearby. That's <span class="ui">Only connect to my motorcycle</span> in <span class="ui">Settings → My motorcycle</span>, on by default.</li>
+        <li><b>Starting navigation switches streaming on for you.</b> You don't have to flip the switch first.</li>
+        <li><b>The cluster shows the map only while you're navigating in KlustrKast.</b> Otherwise it shows your <a href="#cluster">idle wallpaper</a> with your widgets and music.</li>
+        <li><b>If the link drops,</b> the app reconnects on its own. After 5 minutes without finding the bike it stops and shows a <span class="ui">Cluster not found</span> notification. Tap it to try again.</li>
+        <li><b>To stop,</b> switch <span class="dot">Cluster streaming</span> off. If you only turn the ignition off, the app looks for the bike for up to 5 minutes and then stops by itself.</li>
+      </ul>
+      <p>Changing bikes? Go to <span class="ui">Settings → My motorcycle → Forget this motorcycle</span>, then connect to the new one.</p>
+    </section>
+
+    <section id="navigate">
+      <h2><span class="n">07</span>Navigate</h2>
+      <h3>Choose a destination</h3>
+      <ul>
+        <li><b>Search:</b> type at least 3 letters in <span class="ui">Where to?</span> and pick a result. Recent places appear when you tap the box; tap the × on one to remove it, or long-press the × in the search box to clear them all.</li>
+        <li><b>Long-press the map:</b> hold a spot briefly and release to drop a pin there.</li>
+        <li><b>Share from Google Maps:</b> in Google Maps tap <span class="ui">Share</span> and choose KlustrKast. The place opens as a route preview.</li>
+        <li><b>Home and Office:</b> tap the <span class="ui">Home</span> or <span class="ui">Office</span> chip under the search box.</li>
+      </ul>
+      <h3>Save Home and Office</h3>
+      <p>Press and hold the spot on the map for <b>3 seconds</b>. In <span class="ui">Save this place</span>, choose <span class="ui">Home</span> or <span class="ui">Office</span>. To change one later, hold the new spot and save again.</p>
+
+      <h3>Pick a route and go</h3>
+      <ol class="steps">
+        <li>The preview lists up to three routes: <span class="ui">Fastest</span>, then alternatives labelled by how much longer they take, such as <span class="ui">+5 min</span>. Each shows time, distance and arrival time.</li>
+        <li>Tap a card to select that route. It's highlighted on the map.</li>
+        <li>To change how this trip is planned, tap <span class="ui">Normal</span> or <span class="ui">2W</span> above the routes. 2W avoids roads motorcycles aren't allowed on. The routes are planned again when you switch.</li>
+        <li>Tap <span class="ui">Start navigation</span>.</li>
+      </ol>
+      <p class="lead-in">If no MapTiler key is set, <span class="ui">Start navigation</span> first shows <span class="ui">Add a MapTiler key</span>. Paste your key and tap <span class="ui">Save &amp; start</span>, or tap <span class="ui">Continue without</span> to ride on the basic map.</p>
+      <div class="figs">
+        <figure><img src="screenshots/map.png?v=20261115" alt="Map tab with cluster streaming switch, search box, Home and Office" loading="lazy"><figcaption>Map tab</figcaption></figure>
+        <figure><img src="screenshots/route.png?v=20261116" alt="Route preview with fastest and alternative routes" loading="lazy"><figcaption>Choose your route</figcaption></figure>
+      </div>
+
+      <h3>While riding</h3>
+      <ul>
+        <li>The phone shows the next turn, distance and road name at the top, with your speed and arrival time at the bottom. The cluster shows the map with the turn arrow and distance.</li>
+        <li>If you leave the route, it reroutes automatically.</li>
+        <li>With <a href="#settings">live traffic</a> on, slow stretches of your route are drawn in amber, and jams or closed roads in red, on the phone and the cluster.</li>
+        <li>If you move the map by hand, tap <span class="ui">Re-center</span> to follow your position again.</li>
+        <li>When you arrive, the banner shows <span class="ui">Location reached</span>.</li>
+      </ul>
+      <h3>Voice guidance</h3>
+      <p>While navigating, tap the speaker button to open <span class="ui">Voice guidance</span>, and under <span class="ui">Announcements</span> choose <span class="ui">Off</span>, <span class="ui">Alerts</span> (speaks once at the turn) or <span class="ui">Full</span> (an early heads-up plus a reminder at the turn). Picking Alerts or Full plays a short sample. It starts on Full. Voice works with the screen off and lowers your music while it speaks.</p>
+      <h3>End navigation</h3>
+      <p>Tap <span class="ui">End</span> in the app, or the <span class="ui">End</span> button on the navigation notification. Ending navigation doesn't disconnect the cluster. Switch <span class="dot">Cluster streaming</span> off for that.</p>
+      <h3>Prefer Google Maps?</h3>
+      <p>If you navigate in Google Maps while streaming, KlustrKast passes its turn arrow and distance to the cluster. This needs notification access, and the cluster shows the arrow without the map. To put Google Maps' own map on the cluster, see <a href="#aa">Android Auto (beta)</a>.</p>
+    </section>
+
+    <section id="cluster">
+      <h2><span class="n">08</span>Your cluster screen</h2>
+      <p>These are under <span class="ui">Settings → Cluster</span>.</p>
+      <div class="tbl"><table>
+        <tr><th>Setting</th><th>What it does</th></tr>
+        <tr><td>Cluster stream</td><td><b>Frame rate</b>: <i>Low (4 fps)</i> to start with, <i>Medium (9 fps)</i> or <i>High (15 fps)</i>. Higher is smoother but uses more battery and heat; it changes straight away. <b>Map view</b>: <i>Speed-based (auto)</i> to start with, which zooms out on highways and in near turns, or a fixed <i>Zoom 13</i> to <i>Zoom 17</i>. <b>Map tilt</b>: 0° is flat, up to 60° for a 3D forward view (45° to start with).</td></tr>
+        <tr><td>Show road details</td><td>In the <span class="ui">Cluster stream</span> card. Off gives a distraction-free map with a plain arrow: no road name, turn distance or turn arrows.</td></tr>
+        <tr><td>Cluster widgets</td><td>Up to four live readouts beside the map, two per side: Widgets 1 and 2 on the right, 3 and 4 on the left. Choose from RPM, Voltage, Throttle %, Fuel % (beta), GPS Speed, Altitude, Fuel Economy (beta), Odometer and Range (km), or None. It starts with RPM and Voltage on the right.</td></tr>
+        <tr><td>Dark mode</td><td>For the cluster map only; the app and the phone map follow your phone's own dark mode. <i>Auto (match bike)</i> follows the bike's own day/night display, which the cluster's light sensor switches. Or choose <i>Never</i>, <i>Forever</i>, or <i>Custom</i> and set the <i>From</i> and <i>To</i> hours.</td></tr>
+        <tr><td>Idle wallpaper</td><td>What the cluster shows when you're not navigating. Pick a photo and drag to frame it, or use an animated GIF.</td></tr>
+      </table></div>
+      <div class="figs">
+        <figure><img src="screenshots/widgets.png?v=20261116" alt="Cluster widget options" loading="lazy"><figcaption>Cluster widgets</figcaption></figure>
+        <figure><img src="screenshots/wallpaper.png?v=20261116" alt="Idle wallpaper setting" loading="lazy"><figcaption>Idle wallpaper</figcaption></figure>
+        <figure><img src="screenshots/dark.png?v=20261116" alt="App in dark mode" loading="lazy"><figcaption>Dark map</figcaption></figure>
+      </div>
+      <ul>
+        <li>A GIF wallpaper must already be 416 × 320 pixels. It plays as-is, and uses more battery than a still photo. To go easy on the cluster it always plays at Low (4 fps), whatever frame rate you picked in <span class="ui">Cluster stream</span> (the map keeps your setting).</li>
+        <li>Fuel % and Fuel Economy are marked beta, and Throttle % is still being verified, so treat those readings as approximate.</li>
+      </ul>
+    </section>
+
+    <section id="fuel">
+      <h2><span class="n">09</span>Fuel stops</h2>
+      <ul>
+        <li><b>Any time:</b> tap the fuel-pump button on the map to show petrol pumps on the phone and the cluster. Tap again to hide them. With a route active, it shows pumps ahead on your route.</li>
+        <li><b>Automatically when low:</b> when the bike's fuel drops to the level you set, pump markers appear on the cluster by themselves.</li>
+      </ul>
+      <p>Set this up in <span class="ui">Settings → Fuel stations</span>: <span class="ui">Show pumps when low</span> and its slider for the low-fuel level (30% to start with; the markers clear again once the tank is back above a higher level, shown under the switch), your <span class="ui">Preferred brands</span> (Bharat Petroleum to start with), and <span class="ui">Always show on cluster</span> if you want pumps visible on the cluster all the time. If none of your preferred brands are nearby, all pumps are shown so you're never stuck.</p>
+      <div class="figs">
+        <figure><img src="screenshots/fuel.png?v=20261116" alt="Fuel stations settings" loading="lazy"><figcaption>Fuel stations</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="media">
+      <h2><span class="n">10</span>Music &amp; calls</h2>
+      <h3>Music</h3>
+      <ul>
+        <li>Use the handlebar music buttons to play, pause and skip tracks. They work with your screen off. (An <a href="#rtr">RTR 4V</a> has no music buttons or music screen: the song shows on the map bar.)</li>
+        <li>With notification access granted, the buttons control whichever player is actually playing. Without it they still work, but may reach a different music app.</li>
+        <li>In <span class="ui">Settings → Music</span>, choose where the track shows: <span class="ui">On the cluster</span> (the bike's own music screen, map stays clear; the default) or <span class="ui">On the map bar</span> (along the bottom of the cluster map, needs notification access). Album art shows only with <span class="ui">On the cluster</span>. Choose <span class="ui">Don't show</span> to keep music off the cluster altogether: no track on the map and nothing on the bike's music screen. The handlebar buttons work with every choice.</li>
+      </ul>
+      <h3>Calls</h3>
+      <ul>
+        <li>Incoming calls show on the cluster with the caller's name. Use the handlebar joystick to accept or reject (on an <a href="#rtr">RTR 4V</a>, the Info switch). The map stays up.</li>
+        <li>WhatsApp calls work too, and need notification access.</li>
+        <li>In <span class="ui">Settings → Calls</span>, choose <span class="ui">On the cluster</span> (joystick accept/reject; the default), <span class="ui">On the map bar</span> (display only) or <span class="ui">Don't show</span> (nothing about calls on the cluster or the app's map; your phone still rings as usual).</li>
+      </ul>
+    </section>
+
+    <section id="rides">
+      <h2><span class="n">11</span>Rides</h2>
+      <p>Rides record automatically whenever you're navigating or streaming to the cluster, including when the cluster is just showing your wallpaper. There's nothing to start or stop: the ride is saved when your session ends. Very short trips (under about 500 m), and sessions where the bike stayed parked, aren't kept.</p>
+      <h3>Look back at a ride</h3>
+      <p>Open the <span class="dot">Rides</span> tab and tap a ride to see its route, distance, duration, speeds and elevation. With the cluster connected you also get odometer, fuel used, economy and RPM, plus charts you can tap to enlarge.</p>
+      <div class="figs">
+        <figure><img src="screenshots/rides.png?v=20261115" alt="Rides list" loading="lazy"><figcaption>Your rides</figcaption></figure>
+        <figure><img src="screenshots/detail.png?v=20261115" alt="Ride detail with route map and stats" loading="lazy"><figcaption>Ride detail</figcaption></figure>
+        <figure><img src="screenshots/share.png?v=20261115" alt="Share ride card composer" loading="lazy"><figcaption>Share card</figcaption></figure>
+      </div>
+      <h3>Manage rides</h3>
+      <ul>
+        <li><b>Rename:</b> open a ride and tap the pencil. <span class="ui">Settings → Ride tracking → Re-name existing rides by area</span> names your saved rides after the area they were in.</li>
+        <li><b>Merge:</b> long-press a ride, select the others, then tap <span class="ui">Merge</span>. The originals are kept.</li>
+        <li><b>Delete:</b> tap the bin, then confirm.</li>
+        <li><b>Back up or move phones:</b> on the Rides tab tap ⋮, then <span class="ui">Export rides…</span> to save a file, and <span class="ui">Import rides…</span> on the new phone.</li>
+      </ul>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div><b>Deleting is permanent.</b> The app asks you to confirm before deleting a ride, and before <span class="ui">Settings → Ride tracking → Clear ride history</span> removes all of them. Export first if you want a copy.</div>
+      </div>
+      <h3>Share a ride to Instagram</h3>
+      <ol class="steps">
+        <li>Open a ride and tap the share icon.</li>
+        <li>Shape the card with the four tabs: <span class="ui">Image</span> (add your own photo), <span class="ui">Style</span> (layout, font, <span class="ui">Panel</span>: Light, Glass or Map, and <span class="ui">Story 9:16</span> or <span class="ui">Square 1:1</span>), <span class="ui">Stats</span> (which numbers to show) and <span class="ui">Route</span> (line colour).</li>
+        <li>Drag to move and pinch to resize in the preview.</li>
+        <li>Tap <span class="ui">Instagram</span> to open it as a Story (the button shows when Instagram is installed), or <span class="ui">Download</span> to save it to your photos.</li>
+      </ol>
+      <p class="lead-in"><span class="ui">Hide start &amp; end</span> (on by default, under Route) trims about 200 m off each end, so the card doesn't reveal your home or workplace.</p>
+      <p class="lead-in">To stop recording, turn off <span class="ui">Settings → Ride tracking → Log my rides</span>. Past rides stay.</p>
+    </section>
+
+    <section id="widgets">
+      <h2><span class="n">12</span>Widgets &amp; shortcuts</h2>
+      <p>Add these from your phone's home screen: long-press an empty area, choose <span class="ui">Widgets</span>, and find KlustrKast.</p>
+      <div class="tbl"><table>
+        <tr><th>Widget</th><th>What it does</th></tr>
+        <tr><td>Control</td><td>One button that switches cluster streaming on or off. Grey is off, orange is connecting, green is streaming.</td></tr>
+        <tr><td>Quick</td><td>The same streaming button, plus <b>Home</b> and <b>Office</b>. Those open the app and start navigating straight away on the fastest route.</td></tr>
+      </table></div>
+      <p>You can also long-press the KlustrKast app icon for <span class="ui">Navigate Home</span> and <span class="ui">Navigate to Office</span>. Both need Home and Office <a href="#navigate">saved</a> first.</p>
+    </section>
+
+    <section id="settings">
+      <h2><span class="n">13</span>Other settings</h2>
+      <p>Most of these are under <span class="ui">Settings → Navigation &amp; maps</span>.</p>
+      <div class="tbl"><table>
+        <tr><th>Setting</th><th>What it does</th></tr>
+        <tr><td>Map provider</td><td><b>MapTiler + TomTom</b> (the default) or <b>Google</b>, which uses your own Google key for maps, routes and search. See <a href="#google">Google maps (your own key)</a>. Reopen the map or restart streaming to apply.</td></tr>
+        <tr><td>Map style</td><td>The look of the map on phone and cluster (Streets, Outdoor, Topo, Satellite and more). Needs a MapTiler key; without one the app uses a basic free map. A dark version switches in at night; styles marked <b>*</b> (Satellite and Hybrid) have none, so they stay light at night. With the Google provider the choices are Roadmap, Satellite * and Hybrid (satellite) *. Reopen the map or restart streaming to apply. Satellite styles use more data.</td></tr>
+        <tr><td>Live traffic</td><td>Needs a TomTom key, or Google as the map provider. Slow stretches of your route are drawn in amber, and jams or closed roads in red. Traffic is counted in your arrival time, which is updated every 20 minutes while you navigate. Your route and turn instructions don't change. Turn <i>Show traffic</i> off to plan the route once and keep it as it is.</td></tr>
+        <tr><td>Route guidance</td><td><b>Normal guidance</b> is quicker to plan and includes lane guidance. <b>2W guidance</b> avoids roads motorcycles aren't allowed on, such as some expressways. Switch to 2W only if Normal sends you down a road you can't ride. It applies to the next route you plan (or the next reroute). You can also switch for a single trip on the route preview.</td></tr>
+        <tr><td>Location source</td><td>Leave on <b>Fused + GPS (recommended)</b>. Try <i>GPS only</i> if the map jumps; try <i>Fused + GPS + Network</i> only if GPS won't lock on your phone. <i>Fused only</i> is the lightest on battery but can lag. Applies the next time navigation or streaming starts.</td></tr>
+        <tr><td>Fuel stations</td><td>See <a href="#fuel">Fuel stops</a>.</td></tr>
+        <tr><td>Map cache</td><td>Areas you ride through are stored (up to 400 MB, oldest dropped first) so they load without signal. <i>Clear map cache</i> frees the space.</td></tr>
+        <tr><td>About</td><td>Opens this manual, the <a href="privacy">privacy policy</a> and the open-source licences (the software, fonts and map data the app is built with).</td></tr>
+        <tr><td>Account</td><td>At the bottom of Settings: who's signed in and the app version. <span class="dot">Logout</span> signs you out. <span class="dot">Delete account</span> permanently deletes your account and everything the app stored on this phone; export your rides first if you want to keep them. See <a href="delete-account">Delete your account</a>.</td></tr>
+      </table></div>
+
+      <h3 id="keys">API keys</h3>
+      <p>Optional. The <span class="ui">API keys</span> section has a card for each key: paste it, tap <span class="ui">Save</span>, or tap <span class="ui">Get a key</span> to open the provider's site. Keys are stored on this phone only. Reopen the map or restart streaming to apply. The app works without them, on free open maps and routing.</p>
+      <div class="tbl"><table>
+        <tr><th>Key</th><th>What it gives you</th></tr>
+        <tr><td>MapTiler key</td><td>Detailed maps and the <span class="ui">Map style</span> choices. Free at cloud.maptiler.com (<a href="#maptiler">step-by-step guide</a>). Without it, maps use the basic OpenFreeMap tiles.</td></tr>
+        <tr><td>TomTom key</td><td>TomTom routing, live traffic and richer place search. Free at developer.tomtom.com (20,000 requests a month). Without it, or when it runs out, routing falls back to free open routers and search to OpenStreetMap.</td></tr>
+        <tr><td>Google Maps key</td><td>Lets you choose Google under <span class="ui">Map provider</span>, for Google's maps, routes and search. Google bills your account for what you use (<a href="#google">step-by-step guide</a>).</td></tr>
+      </table></div>
 
       <h3 id="metrics">Metrics</h3>
       <p>The <span class="ui">Metrics</span> section counts the requests this phone makes with each of your keys, <span class="ui">Today</span> and <span class="ui">This month</span>, with a card for each provider you have a key for (Google, TomTom, MapTiler). Use it to keep an eye on free limits and on Google charges. Map tiles loaded from the cache aren't counted (or billed). Days and months follow your phone's clock, and your provider's own console is the real bill.</p>
     </section>
 
     <section id="trouble">
-      <h2><span class="n">13</span>Troubleshooting</h2>
+      <h2><span class="n">14</span>Troubleshooting</h2>
       <div class="faq">
         <details><summary>The cluster won't connect</summary><div>
           <ol>
@@ -622,7 +626,7 @@ footer a{color:var(--muted)}
     </section>
 
     <section id="know">
-      <h2><span class="n">14</span>Good to know</h2>
+      <h2><span class="n">15</span>Good to know</h2>
       <ul>
         <li>The app keeps your latest 100 rides. Older ones are removed automatically, so export if you want to keep everything.</li>
         <li>Pressing Back on the Map tab only hides the app. Streaming and navigation keep running.</li>
@@ -634,7 +638,7 @@ footer a{color:var(--muted)}
     </section>
 
     <section id="rtr">
-      <h2><span class="n">15</span>RTR 4V riders</h2>
+      <h2><span class="n">16</span>RTR 4V riders</h2>
       <p>KlustrKast works with the <b>Apache RTR 160 4V Top</b> and <b>RTR 200 4V Top</b> with the TFT cluster that has <b>map mirroring over Wi‑Fi</b>. The TFT models without map mirroring (Bluetooth only) aren't supported. Everything in this manual applies, with the differences below.</p>
       <h3>Set up</h3>
       <ul>
@@ -662,7 +666,7 @@ footer a{color:var(--muted)}
     </section>
 
     <section id="aa">
-      <h2><span class="n">16</span>Android Auto (beta)</h2>
+      <h2><span class="n">17</span>Android Auto (beta)</h2>
       <p>With <b>Android Auto</b> as the map provider, the cluster shows Google Maps itself: its map, route, traffic and rerouting. The cluster's own turn arrow and distance follow Google Maps' directions, and it keeps running with the phone locked in your pocket.</p>
       <div class="note warn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
