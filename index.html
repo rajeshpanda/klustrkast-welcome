@@ -3,16 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KlustrKast</title>
+<title>Klustr · KlustrKast and KlustrLink</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Map navigation on your cluster: KlustrKast's own live map, or Google Maps through Android Auto (beta). Music and calls on the dash, and every ride recorded.">
+<meta name="description" content="Apps for your motorcycle's cluster: KlustrKast streams a live map to map-mirroring clusters; KlustrLink sends Google Maps turns to Bluetooth-only clusters.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="KlustrKast — map navigation on your cluster">
-<meta property="og:description" content="Lock your phone and ride: KlustrKast's own map or Google Maps through Android Auto on your dash, with music, calls and every ride recorded.">
+<meta property="og:title" content="Klustr — your phone, on your motorcycle's cluster">
+<meta property="og:description" content="KlustrKast for map-mirroring clusters, KlustrLink for Bluetooth-only clusters. Pick the one that matches your bike.">
 <meta property="og:url" content="https://klustr.space/">
+<link rel="canonical" href="https://klustr.space/">
 <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<script>
+/* Old links to KlustrKast's sections (klustr.space/#maps …) were made when this was KlustrKast's page: send them on. */
+(function(){var h=location.hash;if(/^#(maps|features)$/.test(h))location.replace('klustrkast'+h);})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -245,400 +249,134 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .faq details[open] p{animation:faqin .3s var(--ease)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* App picker: two cards, KlustrKast in the site's red, KlustrLink in blue. Each carries a small drawing of what its
+   kind of cluster shows: a live map, or the cluster's own arrow-and-distance screen. */
+.picker .hero{padding-block:28px 20px}
+.picker .hero h1{max-width:16ch}
+.apps{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px}
+@media (max-width:820px){.apps{grid-template-columns:1fr}}
+.app{--c:#dd3b2e;position:relative;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px 18px 24px;display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
+.app.link{--c:#2f6fe0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .app{--c:#f0564a}:root:not([data-theme="light"]) .app.link{--c:#5b93f5}}
+.app::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--c)}
+.app .scr{display:block;width:100%;height:auto;border-radius:14px}
+.app .body{display:flex;flex-direction:column;flex:1;padding:20px 6px 0}
+.app .kind{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.app h2{font-family:"KKDot",var(--font-head);font-weight:400;text-transform:uppercase;letter-spacing:2px;font-size:30px;margin-top:10px}
+.app .how{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:600;color:var(--muted)}
+.app .how svg{width:16px;height:16px;color:var(--c)}
+.app p{font-size:15px;color:var(--muted);margin:10px 0 0}
+.app .lbl{margin-top:18px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+.app ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.app li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.45}
+.app li::before{content:"";position:absolute;left:2px;top:.4em;width:11px;height:5.5px;border-left:2.5px solid var(--c);border-bottom:2.5px solid var(--c);transform:rotate(-45deg)}
+.app li small{color:var(--muted);font-size:12.5px}
+.app .go{margin-top:auto;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app .go .btn{background:var(--c);color:#fff}
+.app .go .pill{background:var(--surface-2)}
+.which{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+@media (max-width:820px){.which{grid-template-columns:1fr}}
+.which .q{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+.which b{display:block;font-family:var(--font-head);font-size:16px}
+.which span{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+.which a{color:var(--fg);font-weight:600}
+@media (hover:hover){.app:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(0,0,0,.45);border-color:var(--faint)}.app:hover .arr{transform:translateX(4px)}}
+@media (prefers-reduced-motion:no-preference){
+  .picker .hero .eyebrow,.picker .hero h1,.picker .hero .sub{animation:rise .7s var(--ease) backwards}
+  .picker .hero h1{animation-delay:.08s}.picker .hero .sub{animation-delay:.16s}
+  .apps .app{animation:pop .7s var(--ease) backwards}.apps .app:nth-child(2){animation-delay:.12s}
+}
 </style>
 </head>
-<body>
+<body class="picker">
 
 <div class="band">
   <div class="wrap top">
-    <div class="brand"><b>KlustrKast</b></div>
-    <div class="topr"><a class="toplink" href="manual">User Manual</a><span class="pill">v2.0.0 · Stable</span></div>
+    <div class="brand"><b>Klustr</b></div>
+    <div class="topr"><a class="toplink" href="manual">KlustrKast manual</a></div>
   </div>
 </div>
 
 <div class="band">
   <div class="wrap hero">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">Tired of clunky navigation setup?</div>
-        <h1>Seamless map navigation, on your cluster.</h1>
-        <p class="sub">KlustrKast pairs with your bike over Bluetooth and Wi‑Fi and puts a live map on your dashboard — so you can lock your phone, pocket it, and still ride with full map navigation, music and calls.</p>
-        <div class="maps-pick">
-          <a class="chip" href="#maps"><i></i>KlustrKast map</a>
-          <a class="chip aa" href="#maps"><i></i>Google Maps via Android Auto <small>Beta</small></a>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://klustr.space/register" target="_blank" rel="noopener">Get the app <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#features">See features</a>
-        </div>
-        <div class="reassure">Android APK (not on Play Store) · no ads, ever · contribution‑based</div>
-      </div>
+    <div class="eyebrow">Apps for your motorcycle's cluster</div>
+    <h1>Your phone, on your dash.</h1>
+    <p class="sub">Motorcycle clusters that talk to a phone come in two kinds: ones that mirror a map, and ones that connect over Bluetooth alone. There's an app for each. Pick the one that matches your bike.</p>
 
-      <figure style="margin:0">
-        <svg class="cl" viewBox="0 0 1151 711" role="img" aria-label="Illustration: a live map with turn-by-turn directions on an Apache RTX 300 instrument cluster, with ODO 3003.7 km, range 136 km, 19.6 km/l and coolant 57 °C">
+    <div class="apps">
+      <a class="app" href="klustrkast">
+        <svg class="scr" viewBox="0 0 416 220" role="img" aria-label="Illustration: a live map with a route and turn arrow, as KlustrKast shows it on a map-mirroring cluster">
           <defs>
-            <clipPath id="clGlass"><path d="M575.5 30 H1060 Q1136 30 1137 106 L1134 592 Q1133 608 1118 618 L1010 684 Q998 691 984 691 H167 Q153 691 141 684 L33 618 Q18 608 17 592 L14 106 Q15 30 91 30 Z"/></clipPath>
-            <clipPath id="clMap"><rect x="12" y="40" width="380" height="296" rx="10"/></clipPath>
-            <linearGradient id="clRing" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1151" y2="711">
-              <stop offset="0" stop-color="#dd3b2e"/><stop offset=".3" stop-color="#f0a830"/><stop offset=".6" stop-color="#2f7cf6"/><stop offset=".85" stop-color="#7c5cff"/><stop offset="1" stop-color="#dd3b2e"/>
-              <animateTransform attributeName="gradientTransform" type="rotate" from="0 575 355" to="360 575 355" dur="9s" repeatCount="indefinite"/>
-            </linearGradient>
-            <linearGradient id="clGlassFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d121b"/><stop offset="1" stop-color="#05070b"/></linearGradient>
-            <linearGradient id="clSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-            <linearGradient id="clMapBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#112040"/><stop offset="1" stop-color="#0b1426"/></linearGradient>
-            <linearGradient id="clRoute" gradientUnits="userSpaceOnUse" x1="200" y1="300" x2="20" y2="140"><stop offset="0" stop-color="#f0a830"/><stop offset="1" stop-color="#dd3b2e"/></linearGradient>
-            <linearGradient id="clRpm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#dd3b2e"/></linearGradient>
-            <filter id="clGlow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="26"/></filter>
-            <filter id="clLamp" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <linearGradient id="pkMap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#112040"/><stop offset="1" stop-color="#0b1426"/></linearGradient>
+            <linearGradient id="pkRoute" gradientUnits="userSpaceOnUse" x1="250" y1="220" x2="120" y2="40"><stop offset="0" stop-color="#f0a830"/><stop offset="1" stop-color="#dd3b2e"/></linearGradient>
           </defs>
-
-          <path class="glow" d="M575.5 30 H1060 Q1136 30 1137 106 L1134 592 Q1133 608 1118 618 L1010 684 Q998 691 984 691 H167 Q153 691 141 684 L33 618 Q18 608 17 592 L14 106 Q15 30 91 30 Z" fill="url(#clRing)" filter="url(#clGlow)"/>
-          <path d="M575.5 30 H1060 Q1136 30 1137 106 L1134 592 Q1133 608 1118 618 L1010 684 Q998 691 984 691 H167 Q153 691 141 684 L33 618 Q18 608 17 592 L14 106 Q15 30 91 30 Z" fill="none" stroke="#15181e" stroke-width="30" stroke-linejoin="round"/>
-          <path d="M575.5 30 H1060 Q1136 30 1137 106 L1134 592 Q1133 608 1118 618 L1010 684 Q998 691 984 691 H167 Q153 691 141 684 L33 618 Q18 608 17 592 L14 106 Q15 30 91 30 Z" fill="url(#clGlassFill)"/>
-          <path d="M575.5 30 H1060 Q1136 30 1137 106 L1134 592 Q1133 608 1118 618 L1010 684 Q998 691 984 691 H167 Q153 691 141 684 L33 618 Q18 608 17 592 L14 106 Q15 30 91 30 Z" fill="none" stroke="url(#clRing)" stroke-width="5" stroke-linejoin="round"/>
-
-          <g clip-path="url(#clGlass)">
-            <g filter="url(#clLamp)" font-family="Space Grotesk,system-ui,sans-serif" font-weight="700">
-              <text x="116" y="416" fill="#36d07a" font-size="40" text-anchor="middle">N</text>
-              <g transform="translate(116 470)" fill="none" stroke="#f0a830" stroke-width="3.5" stroke-linecap="round">
-                <circle r="15"/><path d="M-21 -9a24 24 0 0 0 0 18M21 -9a24 24 0 0 1 0 18"/>
-                <text y="5.5" fill="#f0a830" stroke="none" font-size="14" text-anchor="middle">TC</text></g>
-              <g transform="translate(1035 400)" fill="none" stroke="#f0a830" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-                <path d="M-16 -6h6v-5h14v5h6l4 4h4v12h-4l-4 4h-26z"/><path d="M-20 -2v10"/></g>
-              <g transform="translate(1035 470)" fill="none" stroke="#f0a830" stroke-width="3.5" stroke-linecap="round">
-                <circle r="16"/><path d="M-22 -10a26 26 0 0 0 0 20M22 -10a26 26 0 0 1 0 20"/>
-                <text y="5" fill="#f0a830" stroke="none" font-size="12" text-anchor="middle">ABS</text></g>
-            </g>
-
-            <g transform="translate(225 150)" font-family="Inter,system-ui,sans-serif">
-              <rect width="700" height="420" rx="12" fill="#0a111e"/>
-              <rect width="700" height="420" rx="12" fill="none" stroke="#1d2a42" stroke-width="2"/>
-              <text x="16" y="27" fill="#e9edf5" font-size="20" font-weight="600">03:46<tspan font-size="13" dx="4" fill="#8a96ad">PM</tspan></text>
-              <g transform="translate(600 12)" fill="none" stroke="#c9d2e3" stroke-width="2.4" stroke-linecap="round">
-                <path d="M0 8a14 14 0 0 1 20 0M4 12a8 8 0 0 1 12 0"/><circle cx="10" cy="16" r="1.6" fill="#c9d2e3" stroke="none"/>
-                <path d="M34 18v-3M40 18v-7M46 18v-11M52 18v-15"/>
-                <rect x="64" y="2" width="9" height="16" rx="2"/><rect x="66.5" y="7" width="4" height="9" fill="#36d07a" stroke="none"/></g>
-
-              <g clip-path="url(#clMap)">
-                <rect x="12" y="40" width="380" height="296" fill="url(#clMapBg)"/>
-                <path d="M12 190c40-14 70 6 104-4s50-30 74-22v40c-34 4-56 24-96 26s-60-6-82-4z" fill="#12355e" opacity=".9"/>
-                <rect x="250" y="250" width="70" height="44" rx="8" fill="#123a30"/>
-                <g stroke="#1e2c48" stroke-width="11" stroke-linecap="round" fill="none"><path d="M12 140h380M200 40v296M12 300l380-60M290 40l-40 296"/></g>
-                <g stroke="#17233b" stroke-width="5" stroke-linecap="round" fill="none"><path d="M12 95h380M12 250h190M120 40v296M330 40v296M200 200h192"/></g>
-                <path d="M200 300V140H12" fill="none" stroke="#dd3b2e" stroke-opacity=".35" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M200 300V140H12" fill="none" stroke="url(#clRoute)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                <path class="clFlow" d="M200 300V140H12" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="3 22" stroke-linecap="round"/>
-                <g transform="translate(200 262)"><circle class="pulse" r="13" fill="#2f7cf6" opacity=".45"/><circle r="13" fill="#2f7cf6"/><path d="M0 -8l7 14-7-4-7 4z" fill="#fff"/></g>
-                <rect x="22" y="50" width="226" height="56" rx="10" fill="#0a111e" fill-opacity=".9"/>
-                <path d="M50 94V74a6 6 0 0 0-6-6H34m6-7-7 7 7 7" fill="none" stroke="#f0a830" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                <text x="66" y="77" fill="#f2f4f8" font-family="Space Grotesk,system-ui,sans-serif" font-size="22" font-weight="700">500 m</text>
-                <text x="66" y="96" fill="#8a96ad" font-size="12.5">Kondapur Main Road</text>
-                <g transform="translate(342 160)" text-anchor="middle"><circle r="28" fill="#0a111e" fill-opacity=".85"/>
-                  <path d="M-20 14a24 24 0 1 1 40 0" fill="none" stroke="#25324a" stroke-width="5" stroke-linecap="round"/>
-                  <path d="M-20 14a24 24 0 0 1 -2 -20" fill="none" stroke="url(#clRpm)" stroke-width="5" stroke-linecap="round"/>
-                  <text y="4" fill="#f2f4f8" font-size="16" font-weight="600">0</text><text y="17" fill="#8a96ad" font-size="8">RPM</text></g>
-                <g transform="translate(342 232)" text-anchor="middle"><circle r="28" fill="#0a111e" fill-opacity=".85"/>
-                  <path d="M-20 14a24 24 0 1 1 40 0" fill="none" stroke="#25324a" stroke-width="5" stroke-linecap="round"/>
-                  <text y="4" fill="#f2f4f8" font-size="16" font-weight="600">0</text><text y="17" fill="#8a96ad" font-size="8">THR</text></g>
-                <rect x="12" y="304" width="380" height="32" fill="#0a111e" fill-opacity=".92"/>
-                <text x="26" y="326" fill="#5aa2ff" font-size="14" font-weight="600">ETA <tspan fill="#f2f4f8">04:00 PM</tspan></text>
-                <text x="268" y="326" fill="#f2f4f8" font-size="14" text-anchor="end">14 m</text>
-                <text x="380" y="326" fill="#f2f4f8" font-size="14" font-weight="600" text-anchor="end">7.8 km</text>
-              </g>
-
-              <rect x="402" y="40" width="286" height="296" rx="10" fill="#0f1727"/>
-              <text x="418" y="66" fill="#5aa2ff" font-size="12" font-weight="600" letter-spacing="2.5">URBAN</text>
-              <text x="520" y="180" fill="#f2f4f8" font-family="Space Grotesk,system-ui,sans-serif" font-size="96" font-weight="600" text-anchor="middle">0</text>
-              <text x="520" y="206" fill="#8a96ad" font-size="14" text-anchor="middle">km/h</text>
-              <circle cx="636" cy="150" r="30" fill="none" stroke="#36d07a" stroke-opacity=".35" stroke-width="3"/>
-              <text x="636" y="166" fill="#36d07a" font-family="Space Grotesk,system-ui,sans-serif" font-size="44" font-weight="700" text-anchor="middle">N</text>
-              <rect x="418" y="262" width="11" height="11" rx="2.5" fill="#dd3b2e"/><rect x="433" y="262" width="11" height="11" rx="2.5" fill="#f0a830"/><rect x="448" y="262" width="11" height="11" rx="2.5" fill="#f0a830"/><rect x="463" y="262" width="11" height="11" rx="2.5" fill="#36d07a"/><rect x="478" y="262" width="11" height="11" rx="2.5" fill="#36d07a"/><rect x="493" y="262" width="11" height="11" rx="2.5" fill="#36d07a"/><rect x="508" y="262" width="11" height="11" rx="2.5" fill="#25324a"/><rect x="523" y="262" width="11" height="11" rx="2.5" fill="#25324a"/>
-              <rect x="560" y="262" width="11" height="11" rx="2.5" fill="#2fc6d6"/><rect x="575" y="262" width="11" height="11" rx="2.5" fill="#2fc6d6"/><rect x="590" y="262" width="11" height="11" rx="2.5" fill="#36d07a"/><rect x="605" y="262" width="11" height="11" rx="2.5" fill="#36d07a"/><rect x="620" y="262" width="11" height="11" rx="2.5" fill="#25324a"/><rect x="635" y="262" width="11" height="11" rx="2.5" fill="#25324a"/><rect x="650" y="262" width="11" height="11" rx="2.5" fill="#25324a"/><rect x="665" y="262" width="11" height="11" rx="2.5" fill="#25324a"/>
-              <g fill="#8a96ad" font-size="12" font-weight="600">
-                <text x="418" y="296">E</text><text x="519" y="296" text-anchor="end">F</text>
-                <text x="560" y="296">C</text><text x="661" y="296" text-anchor="end">H</text></g>
-              <path d="M462 285h9v12h-9zM471 288l4 3v6" fill="none" stroke="#8a96ad" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M610 284v9m-3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0M613 287h3M613 290h3" fill="none" stroke="#8a96ad" stroke-width="1.8" stroke-linecap="round"/>
-
-              <rect x="12.0" y="346" width="164.5" height="64" rx="9" fill="#0f1727"/><text x="94.2" y="368" class="lb" text-anchor="middle">ODO</text><text x="94.2" y="398" class="vl" text-anchor="middle"><tspan>3003.7</tspan><tspan class="un" dx="5">km</tspan></text>
-              <rect x="182.5" y="346" width="164.5" height="64" rx="9" fill="#0f1727"/><text x="264.8" y="368" class="lb" text-anchor="middle">RANGE</text><text x="264.8" y="398" class="vl" text-anchor="middle"><tspan>136</tspan><tspan class="un" dx="5">km</tspan></text>
-              <rect x="353.0" y="346" width="164.5" height="64" rx="9" fill="#0f1727"/><text x="435.2" y="368" class="lb" text-anchor="middle">AVG. FUEL ECO.</text><text x="435.2" y="398" class="vl" text-anchor="middle"><tspan>19.6</tspan><tspan class="un" dx="5">km/l</tspan></text>
-              <rect x="523.5" y="346" width="164.5" height="64" rx="9" fill="#0f1727"/><text x="605.8" y="368" class="lb" text-anchor="middle">COOLANT TEMP.</text><text x="605.8" y="398" class="vl" text-anchor="middle"><tspan fill="#2fc6d6">57</tspan><tspan class="un" dx="5">°C</tspan></text>
-            </g>
-
-            <rect class="clSheen" x="-400" y="0" width="300" height="711" fill="url(#clSheen)" transform="skewX(-18)"/>
-          </g>
-        </svg>
-        <figcaption class="photo-cap">The live map, mirrored to your RTX 300's cluster — illustration</figcaption>
-      </figure>
-    </div>
-  </div>
-</div>
-
-<div class="band">
-  <div class="wrap" style="padding-block:6px 10px">
-    <div class="highlights">
-      <div class="hl">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        <b>Lock your phone and ride</b>
-        <span>Navigate with the screen off — turns show on your cluster and in your ear.</span>
-      </div>
-      <div class="hl">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
-        <b>Connects in under 10 seconds</b>
-        <span>Hop on and go — the cluster links up fast over Bluetooth and Wi‑Fi.</span>
-      </div>
-      <div class="hl">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
-        <b>Track &amp; share on Instagram</b>
-        <span>Every ride is recorded automatically — post a ride card with your stats to Instagram Stories.</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="band" id="maps">
-  <div class="wrap section" style="padding-top:40px">
-    <div class="eyebrow">New in v2</div>
-    <h2 style="margin-top:8px">Two maps. One cluster.</h2>
-    <p class="lead">Ride with KlustrKast's own map, or put Google Maps itself on your dash through Android Auto. You choose, and you can change your mind any time.</p>
-    <div class="duo">
-      <div class="mapcard">
-        <svg class="scr" viewBox="0 0 416 320" role="img" aria-label="Illustration: KlustrKast's own map on the cluster, with a turn banner, the route, a fuel stop, two live readouts and the arrival time">
-          <defs>
-            <clipPath id="m1c"><rect width="416" height="320" rx="12"/></clipPath>
-            <linearGradient id="m1bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#112040"/><stop offset="1" stop-color="#0b1426"/></linearGradient>
-            <linearGradient id="m1rt" gradientUnits="userSpaceOnUse" x1="220" y1="290" x2="20" y2="130"><stop offset="0" stop-color="#f0a830"/><stop offset="1" stop-color="#dd3b2e"/></linearGradient>
-            <linearGradient id="m1rpm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#dd3b2e"/></linearGradient>
-          </defs>
-          <g clip-path="url(#m1c)" font-family="Inter,system-ui,sans-serif">
-            <rect width="416" height="320" fill="url(#m1bg)"/>
-            <path d="M0 182c44-15 77 6 114-4s55-32 82-24v43c-37 4-62 26-105 28s-66-6-91-4z" fill="#12355e" opacity=".9"/>
-            <rect x="258" y="226" width="76" height="46" rx="8" fill="#123a30"/>
-            <g stroke="#1e2c48" stroke-width="12" stroke-linecap="round" fill="none"><path d="M0 130h416M220 0v320M0 300l416-66M312 0l-44 320"/></g>
-            <g stroke="#17233b" stroke-width="5" stroke-linecap="round" fill="none"><path d="M0 84h416M0 246h220M130 0v320M366 0v320M220 190h196"/></g>
-            <path d="M220 290V130H0" fill="none" stroke="#dd3b2e" stroke-opacity=".35" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M220 290V130H0" fill="none" stroke="url(#m1rt)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-            <path class="clFlow" d="M220 290V130H0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="3 22" stroke-linecap="round"/>
-            <g transform="translate(286 186)"><circle r="13" fill="#36d07a"/><path d="M-5 6v-11a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 2 -5V6M-6.5 6h10M-5 -1h7M2 0h1.6a1.6 1.6 0 0 1 1.6 1.6v2a1.3 1.3 0 0 0 2.6 0V-2.5L5.4 -5" fill="none" stroke="#06281a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
-            <g transform="translate(220 246)"><circle r="14" fill="#2f7cf6"/><path d="M0 -8l7 14-7-4-7 4z" fill="#fff"/></g>
-            <rect x="12" y="12" width="232" height="58" rx="10" fill="#0a111e" fill-opacity=".9"/>
-            <path d="M42 58V38a6 6 0 0 0-6-6H26m6-7-7 7 7 7" fill="none" stroke="#f0a830" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="58" y="40" fill="#f2f4f8" font-family="Space Grotesk,system-ui,sans-serif" font-size="22" font-weight="700">500 m</text>
-            <text x="58" y="59" fill="#8a96ad" font-size="12.5">Kondapur Main Road</text>
-            <g transform="translate(372 118)" text-anchor="middle"><circle r="28" fill="#0a111e" fill-opacity=".85"/>
-              <path d="M-20 14a24 24 0 1 1 40 0" fill="none" stroke="#25324a" stroke-width="5" stroke-linecap="round"/>
-              <path d="M-20 14a24 24 0 0 1 20 -38" fill="none" stroke="url(#m1rpm)" stroke-width="5" stroke-linecap="round"/>
-              <text y="4" fill="#f2f4f8" font-size="15" font-weight="600">4.1k</text><text y="17" fill="#8a96ad" font-size="8">RPM</text></g>
-            <g transform="translate(372 190)" text-anchor="middle"><circle r="28" fill="#0a111e" fill-opacity=".85"/>
-              <path d="M-20 14a24 24 0 1 1 40 0" fill="none" stroke="#25324a" stroke-width="5" stroke-linecap="round"/>
-              <path d="M-20 14a24 24 0 0 1 36 -30" fill="none" stroke="#36d07a" stroke-width="5" stroke-linecap="round"/>
-              <text y="4" fill="#f2f4f8" font-size="15" font-weight="600">136</text><text y="17" fill="#8a96ad" font-size="8">RANGE</text></g>
-            <rect x="0" y="286" width="416" height="34" fill="#0a111e" fill-opacity=".92"/>
-            <text x="14" y="308" fill="#5aa2ff" font-size="14" font-weight="600">ETA <tspan fill="#f2f4f8">04:00 PM</tspan></text>
-            <text x="296" y="308" fill="#f2f4f8" font-size="14" text-anchor="end">14 min</text>
-            <text x="402" y="308" fill="#f2f4f8" font-size="14" font-weight="600" text-anchor="end">7.8 km</text>
-          </g>
+          <rect width="416" height="220" fill="url(#pkMap)"/>
+          <g stroke="#1d3157" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-10 70 H430"/><path d="M-10 160 Q150 150 240 175 T430 190"/><path d="M90 -10 V230"/><path d="M300 -10 Q285 90 330 230"/></g>
+          <g stroke="#172846" stroke-width="5" fill="none"><path d="M-10 115 H430"/><path d="M190 -10 V230"/><path d="M40 -10 L170 230"/></g>
+          <path class="clFlow" d="M250 230 V175 Q248 118 190 115 H120 Q92 114 90 86 V30" fill="none" stroke="url(#pkRoute)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 9"/>
+          <g transform="translate(250 186)"><circle r="13" fill="#2f7cf6" stroke="#fff" stroke-width="3"/><path d="M0 -6 L5 5 L0 2 L-5 5 Z" fill="#fff"/></g>
+          <rect x="14" y="14" width="96" height="58" rx="10" fill="#0a0f19" fill-opacity=".85"/>
+          <path d="M52 60 V44 Q52 34 42 34 H36" fill="none" stroke="#f2f4f8" stroke-width="6" stroke-linecap="round"/><path d="M38 26 L26 34 L38 42 Z" fill="#f2f4f8"/>
+          <text x="70" y="52" fill="#f2f4f8" font-family="Space Grotesk,system-ui" font-size="17" font-weight="600">300</text><text x="70" y="65" fill="#8a96ad" font-family="Inter,system-ui" font-size="10" font-weight="600">m</text>
         </svg>
         <div class="body">
-          <div class="tag">Built in</div>
-          <h3>KlustrKast map</h3>
-          <p>Our own map, drawn for a motorcycle cluster: bold roads, a big turn banner, and a dark look at night.</p>
+          <div class="kind">For map-mirroring clusters</div>
+          <h2>KlustrKast</h2>
+          <div class="how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg>Wi‑Fi + Bluetooth · a live map on the dash</div>
+          <p>Streams a full, moving map to your cluster: KlustrKast's own map, or Google Maps through Android Auto (beta). With music, calls, widgets and every ride recorded.</p>
+          <div class="lbl">Works with</div>
           <ul>
-            <li>Map styles from streets to satellite</li>
-            <li>Fastest and alternative routes, with live traffic and your arrival time</li>
-            <li>Fuel stops on the map, colour-coded by brand</li>
-            <li>Up to four live readouts beside the map</li>
-            <li>Spoken turn-by-turn directions</li>
+            <li>Apache RTX 300 <small>TOP / BTO</small></li>
+            <li>Apache RTR 160 4V TOP <small>map-mirroring TFT</small></li>
+            <li>Apache RTR 200 4V TOP <small>map-mirroring TFT</small></li>
           </ul>
-          <div class="foot">Works out of the box, and is the lighter choice for your phone's battery. <a href="manual#navigate">How navigation works →</a></div>
+          <div class="go"><span class="btn">Explore KlustrKast <span class="arr" aria-hidden="true">→</span></span><span class="pill">v2.0.0 · Stable</span></div>
         </div>
-      </div>
-      <div class="mapcard aa">
-        <svg class="scr" viewBox="0 0 416 320" role="img" aria-label="Illustration: Google Maps on the cluster through Android Auto, with its turn card, the route with a slow stretch, the arrival time and one live readout">
-          <defs><clipPath id="m2c"><rect width="416" height="320" rx="12"/></clipPath></defs>
-          <g clip-path="url(#m2c)" font-family="Inter,system-ui,sans-serif">
-            <rect width="416" height="320" fill="#e8ecf0"/>
-            <path d="M0 182c44-15 77 6 114-4s55-32 82-24v43c-37 4-62 26-105 28s-66-6-91-4z" fill="#a9cdf5"/>
-            <rect x="258" y="226" width="76" height="46" rx="8" fill="#c3e4c6"/>
-            <rect x="238" y="22" width="56" height="44" rx="6" fill="#dde2e8"/><rect x="330" y="150" width="62" height="30" rx="6" fill="#dde2e8"/><rect x="30" y="34" width="80" height="34" rx="6" fill="#dde2e8"/>
-            <g stroke="#cfd6de" stroke-width="15" stroke-linecap="round" fill="none"><path d="M0 130h416M220 0v320M0 300l416-66M312 0l-44 320"/></g>
-            <g stroke="#ffffff" stroke-width="12" stroke-linecap="round" fill="none"><path d="M0 130h416M220 0v320M312 0l-44 320"/></g>
-            <path d="M0 300l416-66" fill="none" stroke="#fbe7a1" stroke-width="12" stroke-linecap="round"/>
-            <g stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0 84h416M0 246h220M130 0v320M366 0v320M220 190h196"/></g>
-            <path d="M220 290V130H0" fill="none" stroke="#1b56c4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M220 290V130H0" fill="none" stroke="#3f8cff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M176 130H96" fill="none" stroke="#f0a830" stroke-width="9" stroke-linecap="round"/>
-            <path d="M96 130H60" fill="none" stroke="#dd3b2e" stroke-width="9" stroke-linecap="round"/>
-            <path class="clFlow" d="M220 290V130H0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-dasharray="3 22" stroke-linecap="round"/>
-            <g transform="translate(220 246)"><circle r="16" fill="#fff"/><circle r="16" fill="none" stroke="#1b56c4" stroke-opacity=".35" stroke-width="1.5"/><path d="M0 -9l8 16-8-4.5-8 4.5z" fill="#2f7cf6"/></g>
-            <rect x="12" y="12" width="222" height="62" rx="12" fill="#0b6b3a"/>
-            <path d="M44 62V41a6 6 0 0 0-6-6H27m6-7-7 7 7 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="60" y="42" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif" font-size="22" font-weight="700">500 m</text>
-            <text x="60" y="61" fill="#cdeedd" font-size="12.5">Kondapur Main Rd</text>
-            <rect x="12" y="270" width="184" height="38" rx="11" fill="#fff"/><rect x="12" y="270" width="184" height="38" rx="11" fill="none" stroke="#d3d9e0"/>
-            <text x="26" y="294" fill="#188038" font-size="15" font-weight="700">14 min</text>
-            <text x="84" y="294" fill="#5f6670" font-size="12.5">7.8 km · 4:00 PM</text>
-            <g transform="translate(372 150)" text-anchor="middle"><circle r="30" fill="#0a111e" fill-opacity=".9"/>
-              <path d="M-21 15a26 26 0 1 1 42 0" fill="none" stroke="#25324a" stroke-width="5" stroke-linecap="round"/>
-              <path d="M-21 15a26 26 0 0 1 21 -41" fill="none" stroke="#3f8cff" stroke-width="5" stroke-linecap="round"/>
-              <text y="4" fill="#f2f4f8" font-size="16" font-weight="600">4.1k</text><text y="18" fill="#8a96ad" font-size="8.5">RPM</text></g>
-            <g transform="translate(346 282)"><rect width="58" height="26" rx="13" fill="#0a111e" fill-opacity=".9"/>
-              <rect x="10" y="8" width="16" height="10" rx="2.5" fill="none" stroke="#c9d2e3" stroke-width="1.6"/><rect x="26.5" y="11" width="2" height="4" rx="1" fill="#c9d2e3"/><rect x="12" y="10" width="10" height="6" rx="1" fill="#36d07a"/>
-              <text x="33" y="17.5" fill="#f2f4f8" font-size="11" font-weight="600">82%</text></g>
+      </a>
+
+      <a class="app link" href="klustrlink">
+        <svg class="scr" viewBox="0 0 416 220" role="img" aria-label="Illustration: a cluster's own navigation screen showing a right turn in 250 m, as KlustrLink shows it on a Bluetooth-only cluster">
+          <defs><linearGradient id="plGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d121b"/><stop offset="1" stop-color="#05070b"/></linearGradient></defs>
+          <rect width="416" height="220" fill="url(#plGlass)"/>
+          <rect x="22" y="22" width="176" height="176" rx="18" fill="#121926" stroke="#1f2a3d" stroke-width="2"/>
+          <g transform="translate(110 112) scale(.72)">
+            <path d="M-26 86 V-4 Q-26 -40 10 -40 H34" fill="none" stroke="#f2f4f8" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M30 -78 L84 -40 L30 -2 Z" fill="#f2f4f8" stroke="#f2f4f8" stroke-width="6" stroke-linejoin="round"/>
           </g>
+          <text x="222" y="58" fill="#8a96ad" font-family="Inter,system-ui" font-size="11" font-weight="600" letter-spacing=".06em">NEXT TURN</text>
+          <text x="219" y="114"><tspan fill="#f2f4f8" font-family="KKDot,Space Grotesk,system-ui" font-size="50" letter-spacing="2">250</tspan><tspan fill="#8a96ad" font-family="Inter,system-ui" font-size="16" font-weight="600" dx="8">m</tspan></text>
+          <line x1="222" y1="138" x2="392" y2="138" stroke="#1f2a3d" stroke-width="2"/>
+          <path d="M226 158 L233 165 L226 172 V151 L233 158 L226 165" fill="none" stroke="#5b93f5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 8)"/>
+          <g fill="#c9d0dc" transform="translate(248 166)"><rect x="0" y="4" width="4" height="6" rx="1"/><rect x="6" y="1" width="4" height="9" rx="1"/><rect x="12" y="-3" width="4" height="13" rx="1"/></g>
+          <text x="392" y="178" text-anchor="end" fill="#c9d0dc" font-family="Inter,system-ui" font-size="14" font-weight="600">18:42</text>
         </svg>
         <div class="body">
-          <div class="tag">Beta · New in v2</div>
-          <h3>Google Maps, through Android Auto</h3>
-          <p>Prefer Google Maps? KlustrKast runs Android Auto on your phone and puts Google Maps' own picture on the cluster.</p>
+          <div class="kind">For Bluetooth-only clusters</div>
+          <h2>KlustrLink</h2>
+          <div class="how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>Bluetooth only · Google Maps turns on the dash</div>
+          <p>Sends Google Maps' turn arrow and distance to your cluster's own navigation screen, with calls, music and phone status. Connects by itself whenever the bike is on.</p>
+          <div class="lbl">Works with</div>
           <ul>
-            <li>Google Maps itself on the dash: its map, route, traffic and rerouting</li>
-            <li>The cluster's turn arrow and distance follow Google Maps</li>
-            <li>Search for a destination in Google Maps, on your phone</li>
-            <li>Keeps running with the phone locked in your pocket</li>
+            <li>Apache RTR 310 <small>all variants</small></li>
+            <li>Apache RR 310 <small>all variants</small></li>
+            <li>Apache RTR 160 4V / RTR 200 4V <small>Bluetooth TFT</small></li>
+            <li>Apache RTX 300 <small>Bluetooth only, arrows instead of the map</small></li>
           </ul>
-          <div class="foot">Needs a one-time setup and uses more battery than KlustrKast's map. <a href="manual#aa">Setup guide →</a></div>
+          <div class="go"><span class="btn">Explore KlustrLink <span class="arr" aria-hidden="true">→</span></span><span class="pill">v0.1.40 · Beta</span></div>
         </div>
-      </div>
-    </div>
-    <p class="switch-line">Switch between them in <b>Settings → Map provider</b>. Both screens above are illustrations.</p>
-  </div>
-</div>
-
-<div class="band">
-  <div class="wrap section" style="padding-top:20px">
-    <h2>Made for your bike</h2>
-    <p class="lead">KlustrKast works with these motorcycles:</p>
-    <div class="bikes">
-      <div class="bike ok">
-        <div class="tag">Fully supported</div>
-        <h3>Apache RTX 300 — Top / BTO</h3>
-        <div class="yrs">Oct 2025 onwards</div>
-        <p>Every feature works: map mirroring, map navigation, music, calls and ride tracking.</p>
-      </div>
-      <div class="bike ok">
-        <div class="tag">Supported</div>
-        <h3>Apache RTR 160 4V — Top</h3>
-        <div class="yrs">Sept 2026 onwards</div>
-        <p class="req">For models with map mirroring over Wi‑Fi (the TFT cluster).</p>
-        <p>Map mirroring, map navigation, calls and ride tracking. This cluster has no music screen, so the song shows on the map instead, and calls are answered with the Info switch.</p>
-      </div>
-      <div class="bike ok">
-        <div class="tag">Supported</div>
-        <h3>Apache RTR 200 4V — Top</h3>
-        <div class="yrs">Sept 2026 onwards</div>
-        <p class="req">For models with map mirroring over Wi‑Fi (the TFT cluster).</p>
-        <p>Map mirroring, map navigation, calls and ride tracking. This cluster has no music screen, so the song shows on the map instead, and calls are answered with the Info switch.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="band" id="features">
-  <div class="wrap section">
-    <h2>Why riders <svg class="heart" viewBox="0 0 24 24" fill="var(--accent)" role="img" aria-label="love" style="width:0.82em;height:0.82em;vertical-align:-0.07em;margin:0 .03em"><path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41 .81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53L12 21.35Z"/></svg> <span style="font-family:'KKDot',var(--font-head);text-transform:uppercase;letter-spacing:2px;font-weight:400">Klustrkast</span></h2>
-    <p class="lead">Made by a rider, for riders — every feature thought through, and the ones you'll actually reach for on every ride.</p>
-    <div class="feat">
-      <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z"/><path d="M9 7v13M15 4v13"/></svg>
-        <h3>Seamless map navigation</h3>
-        <p>A full, moving map right on your cluster — not a tiny arrow. Your roads, your style, day and night. Pick from the fastest and alternative routes before you set off, with live traffic on your route and an arrival time that keeps up.</p>
-      </div>
-      <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="15" y2="22"/><path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18"/><line x1="4" y1="10" x2="14" y2="10"/><path d="M14 12h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V9.5L18 5.5"/></svg>
-        <h3>Fuel stops on the map</h3>
-        <p>Nearby pumps right on the cluster map, colour‑coded by brand with your preferred chains highlighted — plus a smooth fuel gauge that won't jump around.</p>
-      </div>
-      <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l-2 4a2 2 0 0 1-2 1A14 14 0 0 1 4 6a2 2 0 0 1 1-2Z"/></svg>
-        <h3>Music &amp; calls on the dash</h3>
-        <p>Answer or wave off calls — phone and WhatsApp — from the handlebar. Skip tracks with album art, hands never leaving the grips.</p>
-      </div>
-      <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-        <h3>Every ride, recorded</h3>
-        <p>Speed, RPM, fuel and climb, saved automatically. Relive each ride in charts — then share a ride card straight to Instagram Stories, your stats baked in.</p>
-      </div>
-      <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-4.5-4.5L5 21"/></svg>
-        <h3>Make the dash yours</h3>
-        <p>Set your own cluster wallpaper — crop any photo to the dash, or drop in an animated GIF that loops live on the screen. Your name greets you when you connect, and the dash wishes you on your birthday.</p>
-      </div>
-      <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        <h3>Widgets on your dash</h3>
-        <p>Pick what the cluster shows beside the map — RPM, voltage, fuel, range, altitude, economy and more, up to four live readouts, your choice.</p>
-      </div>
-    </div>
-    <div class="note">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-      <div><b>For the best experience, bring your own API keys.</b> KlustrKast uses MapTiler for maps and TomTom for routing and traffic. Both have free tiers — add your keys in Settings and the maps and ETAs get noticeably sharper. It still runs without them on open fallbacks.</div>
+      </a>
     </div>
   </div>
 </div>
 
 <div class="band">
   <div class="wrap section">
-    <h2>Ain't this a good-looking app <span class="wink" role="img" aria-label="winking face"><span class="e-wink">😉</span><span class="e-open" aria-hidden="true">🙂</span></span><span class="q">?</span></h2>
-    <p class="lead">Real screens from the app.</p>
-    <div class="carousel">
-      <button class="cbtn prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <div class="shots" id="shots">
-        <div class="shot"><img src="screenshots/map.png?v=20261115" alt="KlustrKast map screen with Home/Office and music" loading="lazy"><div class="lbl">Map &amp; music</div></div>
-        <div class="shot"><img src="screenshots/route.png?v=20261116" alt="Route picker showing fastest and alternative routes with times" loading="lazy"><div class="lbl">Choose your route</div></div>
-        <div class="shot"><img src="screenshots/rides.png?v=20261115" alt="Rides list with distance, time and speed" loading="lazy"><div class="lbl">Your rides</div></div>
-        <div class="shot"><img src="screenshots/detail.png?v=20261115" alt="Ride detail with route map and full stats" loading="lazy"><div class="lbl">Ride detail</div></div>
-        <div class="shot"><img src="screenshots/share.png?v=20261115" alt="Shareable ride card with Instagram export" loading="lazy"><div class="lbl">Share to Instagram</div></div>
-        <div class="shot"><img src="screenshots/widgets.png?v=20261116" alt="Settings dropdown choosing a cluster widget: RPM, voltage, fuel, range" loading="lazy"><div class="lbl">Cluster widgets</div></div>
-        <div class="shot"><img src="screenshots/fuel.png?v=20261116" alt="Fuel stations settings: show pumps when low, and preferred brands" loading="lazy"><div class="lbl">Fuel stations</div></div>
-        <div class="shot"><img src="screenshots/wallpaper.png?v=20261116" alt="Cluster wallpaper picker cropping a photo to the dash" loading="lazy"><div class="lbl">Dash wallpaper</div></div>
-        <div class="shot"><img src="screenshots/dark.png?v=20261116" alt="KlustrKast map screen in dark mode" loading="lazy"><div class="lbl">Dark mode</div></div>
-      </div>
-      <button class="cbtn next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-    </div>
-    <div class="cdots" id="cdots"></div>
-  </div>
-</div>
-
-<div class="band">
-  <div class="wrap section">
-    <h2>How to join</h2>
-    <p class="lead">Access is contribution‑based — a small contribution keeps the project going and unlocks your access.</p>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Sign up</h3><p>Fill the short form with your email and which bike you ride.</p></div>
-      <div class="step"><div class="n">2</div><h3>Contribute</h3><p>A small contribution keeps KlustrKast running — maps, servers and development — and unlocks your access.</p></div>
-      <div class="step"><div class="n">3</div><h3>Install &amp; ride</h3><p>We email you the Android APK — sideload it (it's not on the Play Store), pair your cluster, and go.</p></div>
-    </div>
-  </div>
-</div>
-
-<div class="band">
-  <div class="wrap section">
-    <h2>Questions, answered</h2>
-    <div class="faq">
-      <details><summary>Will it void vehicle warranty?</summary><p>No. The app doesn't make any permanent changes. All changes are stateless. For the vehicle it is same as being connected to its own app.</p></details>
-      <details><summary>Are there ads?</summary><p>KlustrKast is ad‑free — no ads, no tracking, ever. A small contribution covers upkeep (deployment, servers, development) and keeps it that way. The whole point is a seamless ride.</p></details>
-      <details><summary>Which bikes does it work with?</summary><p>Today, the TVS Apache RTX 300 Top / BTO (Oct 2025 onwards), the Apache RTR 160 4V Top (Sept 2026 onwards) and the Apache RTR 200 4V Top (Sept 2026 onwards). For the RTR 160 and RTR 200, it's the models with map mirroring over Wi‑Fi (the TFT cluster); the TFT models without map mirroring aren't supported. The RTR clusters have no music screen or joystick, so music shows on the map and calls are answered with the Info switch. The <a href="manual#rtr">User Manual</a> lists the differences. More models can be added — tell us what you ride in the form.</p></details>
-      <details><summary>Do I need any API keys?</summary><p>For the best maps and routing, add your own MapTiler and TomTom keys in Settings — both offer free tiers. The app still works without them using open fallbacks; the keys just make maps and ETAs sharper.</p></details>
-      <details><summary>Can I use Google Maps?</summary><p>Yes, two ways. Choose Android Auto as the map provider and the cluster shows Google Maps itself: its map, route, traffic and rerouting. It's in beta. Or keep KlustrKast's own map and navigate in Google Maps while streaming: KlustrKast passes its turn arrow and distance to the cluster, without the map. See <a href="#maps">Two maps, one cluster</a> above; the <a href="manual#aa">User Manual</a> has the setup.</p></details>
-      <details><summary>KlustrKast map or Android Auto: which should I pick?</summary><p>Start with KlustrKast's own map. It needs no setup, is lighter on your phone's battery, and has fuel stops, cluster widgets and spoken directions. Pick Android Auto when you want Google Maps' own map, traffic and rerouting on the dash. You can switch in Settings → Map provider whenever you like.</p></details>
-      <details><summary>Is there a user manual?</summary><p>Yes — the <a href="manual">KlustrKast User Manual</a> covers setup, connecting to your cluster, navigation, rides, music and calls, widgets and troubleshooting.</p></details>
-      <details><summary>Can I use it alongside my bike manufacturer’s app?</summary><p>Not at the same time. Both apps try to control the cluster over the same Bluetooth link, so they send it conflicting instructions. Before you ride with KlustrKast, force stop the manufacturer’s app (long‑press its icon → App info → Force stop), or uninstall it if you don’t use it. Manufacturer apps may also run as a background service around the clock, which can drain your phone’s battery even on days you don’t ride. KlustrKast intentionally leaves that out: it runs only when you switch streaming on or start navigation, so you stay in control. The <a href="manual#setup">User Manual</a> has the steps.</p></details>
-      <details><summary>How do I get the app?</summary><p>Tap “Get the app”, fill the form, and watch for the email with your download link. Access is contribution‑based at this time. </p></details>
-      <details><summary>Is it on the Google Play Store?</summary><p>No — KlustrKast is distributed as a direct Android APK, not through the Play Store. You'll install it yourself (sideload): open the file, and allow “Install unknown apps” for your browser or files app when Android asks. Google Play Protect may show a warning for any app it hasn't seen before — tap “More details”, then “Install anyway”. The APK is signed, so every update verifies against the same signature.</p></details>
-      <details><summary>Is there any warranty for the app?</summary><p>No. KlustrKast is provided as‑is, with no warranty of any kind, and may contain bugs or show inaccurate or incomplete routes, maps, distances, ETAs or telemetry. Routes and information are suggestions only — not a guarantee that a road is safe, legal, open or passable. Always watch the road, follow traffic laws, and never interact with the app or the cluster while riding. To the maximum extent permitted by law, the developer accepts no liability for any accident, injury, loss, fine or damage arising from use of the app — you use it at your own risk. You accept these terms when you register.</p></details>
-      <details><summary>Is there an iOS variant?</summary><p>No. But it is a work in progress.</p></details>
-    </div>
-  </div>
-</div>
-
-<div class="band">
-  <div class="wrap">
-    <div class="final">
-      <h2>Put a map on your cluster.</h2>
-      <p>Access is contribution‑based — it keeps the project going. Sign up and we'll be in touch.</p>
-      <a class="btn btn-primary" href="https://klustr.space/register" target="_blank" rel="noopener">Get the app <span class="arr" aria-hidden="true">→</span></a>
+    <h2>Not sure which one?</h2>
+    <p class="lead">It depends on your cluster, not just the bike's name.</p>
+    <div class="which">
+      <div class="q"><b>It can show a map from the phone</b><span>The cluster joins your phone over Wi‑Fi and mirrors a moving map. Get <a href="klustrkast">KlustrKast</a>.</span></div>
+      <div class="q"><b>It shows turn arrows, not a map</b><span>The cluster connects over Bluetooth alone and draws its own navigation screen. Get <a href="klustrlink">KlustrLink</a>.</span></div>
+      <div class="q"><b>RTR 160 4V or RTR 200 4V?</b><span>Both kinds exist. The Top models with the map-mirroring TFT take <a href="klustrkast">KlustrKast</a>; the Bluetooth-only TFT takes <a href="klustrlink">KlustrLink</a>.</span></div>
     </div>
   </div>
 </div>
@@ -646,55 +384,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="band">
   <div class="wrap">
     <footer>
-      <p>KlustrKast is an independent project. It is not affiliated with, endorsed by or sponsored by TVS Motor Company or any other vehicle manufacturer. TVS and Apache are trademarks of TVS Motor Company, used here only to say which motorcycles KlustrKast works with. Android Auto and Google Maps are trademarks of Google LLC; KlustrKast is not affiliated with or endorsed by Google. Other brand names belong to their owners.</p>
-      <p>KlustrKast · v2.0.0 · <a href="manual">User Manual</a> · <a href="https://klustr.space/register" target="_blank" rel="noopener">Get the app</a> ·<a href="https://www.instagram.com/geargyani/" target="_blank" rel="noopener">@geargyani</a> · <a href="privacy">Privacy</a> · <a href="terms">Terms</a> · <a href="delete-account">Delete your account</a></p>
+      <p>KlustrKast and KlustrLink are independent projects. They are not affiliated with, endorsed by or sponsored by TVS Motor Company or any other vehicle manufacturer. TVS and Apache are trademarks of TVS Motor Company, used here only to say which motorcycles the apps work with. Android Auto and Google Maps are trademarks of Google LLC; the apps are not affiliated with or endorsed by Google. Other brand names belong to their owners.</p>
+      <p><a href="klustrkast">KlustrKast</a> · <a href="klustrlink">KlustrLink</a> · <a href="manual">KlustrKast manual</a> · <a href="https://www.instagram.com/geargyani/" target="_blank" rel="noopener">@geargyani</a> · <a href="privacy">Privacy</a> · <a href="terms">Terms</a> · <a href="delete-account">Delete your account</a></p>
     </footer>
   </div>
 </div>
 
-<script>
-(function(){
-  var track=document.getElementById('shots');
-  if(!track)return;
-  var slides=Array.prototype.slice.call(track.children);
-  var prev=document.querySelector('.cbtn.prev'),next=document.querySelector('.cbtn.next');
-  var dotsWrap=document.getElementById('cdots');
-  function step(){var s=slides[0];if(!s)return track.clientWidth;var g=parseFloat(getComputedStyle(track).columnGap||getComputedStyle(track).gap||'16')||16;return s.getBoundingClientRect().width+g;}
-  slides.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('aria-label','Go to screen '+(i+1));b.addEventListener('click',function(){track.scrollTo({left:step()*i,behavior:'smooth'});});dotsWrap.appendChild(b);});
-  var dots=Array.prototype.slice.call(dotsWrap.children);
-  function sync(){
-    var i=Math.round(track.scrollLeft/step());
-    i=Math.max(0,Math.min(slides.length-1,i));
-    dots.forEach(function(d,j){d.classList.toggle('on',j===i);});
-    var max=track.scrollWidth-track.clientWidth-2;
-    if(prev)prev.disabled=track.scrollLeft<=2;
-    if(next)next.disabled=track.scrollLeft>=max;
-  }
-  if(prev)prev.addEventListener('click',function(){track.scrollBy({left:-step(),behavior:'smooth'});});
-  if(next)next.addEventListener('click',function(){track.scrollBy({left:step(),behavior:'smooth'});});
-  track.addEventListener('scroll',function(){window.requestAnimationFrame(sync);},{passive:true});
-  window.addEventListener('resize',sync);
-  sync();
-})();
-
-/* Scroll reveals. Skipped entirely under prefers-reduced-motion (which also stops the hero ring). */
-(function(){
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){var cl=document.querySelector('.cl');if(cl&&cl.pauseAnimations)cl.pauseAnimations();return;}
-  var $=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
-
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target);}});
-    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-    var mark=function(el,d){el.classList.add('rv');if(d)el.style.setProperty('--d',d+'ms');io.observe(el);};
-    $('.section h2,.section .lead,.section .eyebrow,.switch-line,.bike,.note,.carousel,.cdots,.final').forEach(function(el){mark(el,0);});
-    [['.highlights .hl',90,400],['.duo .mapcard',120,0],['.feat .card',70,0],['.steps .step',110,0],['.faq details',45,0]].forEach(function(g){
-      $(g[0]).forEach(function(el,i){mark(el,g[2]+i*g[1]);});
-    });
-  }
-
-})();
-</script>
 </body>
 </html>
