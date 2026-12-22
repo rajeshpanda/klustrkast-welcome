@@ -357,9 +357,17 @@ footer a{color:var(--muted)}
             <li><a href="https://console.cloud.google.com/apis/library/places.googleapis.com" target="_blank" rel="noopener">Places API (New)</a></li>
           </ul>
         </li>
-        <li><b>Create the key.</b> Go to <span class="ui">Google Maps Platform → Keys &amp; Credentials</span> (the page from step 1). Tap <span class="ui">Create credentials</span>, then <span class="ui">API key</span>. In the <span class="ui">Create API key</span> panel, open the <span class="ui">Select API restrictions</span> list and make sure <b>Map Tiles API</b>, <b>Routes API</b> and <b>Places API (New)</b> are ticked. You can untick everything else. Tap <span class="ui">Create</span>.</li>
+        <li><b>Create the key.</b> Go to <span class="ui">Google Maps Platform → Keys &amp; Credentials</span> (the page from step 1). Tap <span class="ui">Create credentials</span>, then <span class="ui">API key</span>. If the panel already shows a <span class="ui">Select API restrictions</span> list, you can tick the three services from step 7 there. Tap <span class="ui">Create</span>.</li>
         <li><b>Copy the key.</b> The panel shows your new key, a long code that starts with <i>AIza</i>. Copy it. To see it again later, tap <span class="ui">Show key</span> next to it on the <span class="ui">Keys &amp; Credentials</span> page.</li>
-        <li><b>Leave the application restriction alone.</b> If you open the key to edit it, don't set an application restriction (<span class="ui">Android apps</span>, <span class="ui">Websites</span>, <span class="ui">IP addresses</span> or <span class="ui">iOS apps</span>). With any of those set, Google refuses the app's requests. Restricting the key to the three services, as in step 5, is fine and is what Google recommends.</li>
+        <li><b>Allow the three services on the key.</b> This is separate from turning them on in step 4: the key has its own list of services it may use, and Google refuses any that aren't on it.
+          <ul>
+            <li>On the <span class="ui">Keys &amp; Credentials</span> page, tap your key's name to open it.</li>
+            <li>Under <span class="ui">API restrictions</span>, choose <span class="ui">Restrict key</span> and open the list of APIs.</li>
+            <li>Tick <b>Map Tiles API</b>, <b>Routes API</b> and <b>Places API (New)</b>, and untick everything else. If one is missing from the list, go back to step 4 and turn it on.</li>
+            <li>Tap <span class="ui">OK</span>, then <span class="ui">Save</span>.</li>
+          </ul>
+        </li>
+        <li><b>Leave the application restriction alone.</b> If you open the key to edit it, don't set an application restriction (<span class="ui">Android apps</span>, <span class="ui">Websites</span>, <span class="ui">IP addresses</span> or <span class="ui">iOS apps</span>). With any of those set, Google refuses the app's requests. This is a different setting from the API restrictions in step 7.</li>
         <li><b>Save it in KlustrKast.</b> Go back to <span class="ui">Settings → API keys → Google Maps key</span>, paste the key and tap <span class="ui">Save</span>.</li>
         <li><b>Choose Google.</b> In <span class="ui">Settings → Map provider</span>, choose <span class="ui">Google</span>. Reopen the map or restart streaming.</li>
       </ol>
@@ -605,7 +613,7 @@ footer a{color:var(--muted)}
           Map styles need a MapTiler key: add one in Settings → API keys → <b>MapTiler key</b>. After changing the style or a key, reopen the map or switch streaming off and on.
         </div></details>
         <details><summary>Google maps stopped, or the app says Google refused the key</summary><div>
-          The app has switched back to MapTiler + TomTom for now. In Google Cloud, check that Map Tiles API, Routes API and Places API (New) are turned on, that billing is set up, and that the key isn't restricted to an Android app. Then save the key again in Settings → API keys → <b>Google Maps key</b>, which gives Google another try.
+          The app has switched back to MapTiler + TomTom for now. In Google Cloud, check that Map Tiles API, Routes API and Places API (New) are turned on, that all three are ticked under the key's <b>API restrictions</b>, that billing is set up, and that the key isn't restricted to an Android app. See <a href="#google-key">the step-by-step guide</a>. Then save the key again in Settings → API keys → <b>Google Maps key</b>, which gives Google another try.
         </div></details>
         <details><summary>No song title on the cluster, or the buttons control the wrong app</summary><div>
           Grant notification access: Settings → Permissions → <b>Enable notification access</b>.
