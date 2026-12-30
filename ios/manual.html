@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KlustrKast for iPhone: User Manual</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+<meta name="description" content="How to set up and use KlustrKast on iPhone: sign in, connect to your cluster, full access, navigation, rides, music, calls, widgets, Siri and troubleshooting.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KlustrKast for iPhone: User Manual">
+<meta property="og:description" content="Set up KlustrKast on iPhone, connect to your cluster, navigate, record and share rides.">
+<meta property="og:url" content="https://klustr.space/ios/manual">
+<link rel="canonical" href="https://klustr.space/ios/manual">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+@font-face{font-family:"KKDot";src:url("../dotmatrix.ttf") format("truetype");font-display:swap}
+/* Layout: reference manual. Sticky contents rail on wide screens, single reading column (max ~70ch) beside it;
+   on phones the contents collapse into a details block at the top. Same tokens as the landing page. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --surface-2:#e9ebee; --hero:#14171b;
+  --fg:#191c20; --muted:#646a71; --faint:#9298a0; --border:#e3e6e9;
+  --accent:#dd3b2e; --accent-ink:#ffffff; --ok:#1f9d57; --warn:#b26a00; --warn-bg:#fff6e5;
+  --radius:16px;
+  --font-head:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1013; --surface:#15181c; --surface-2:#1b1f24; --hero:#0a0c0e;
+  --fg:#eceef1; --muted:#a3a9b0; --faint:#6d737a; --border:#262b31;
+  --accent:#f0564a; --ok:#4cc38a; --warn:#e2a23b; --warn-bg:#2a2113;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e1013; --surface:#15181c; --surface-2:#1b1f24; --hero:#0a0c0e;
+  --fg:#eceef1; --muted:#a3a9b0; --faint:#6d737a; --border:#262b31;
+  --accent:#f0564a; --ok:#4cc38a; --warn:#e2a23b; --warn-bg:#2a2113;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-head);text-wrap:balance;margin:0;letter-spacing:-0.01em}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:18px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand b{font-family:"KKDot",var(--font-head);font-size:20px;font-weight:400;text-transform:uppercase;letter-spacing:2px}
+.brand span{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:14px;border-radius:999px;padding:.6em 1.15em;text-decoration:none;border:1px solid transparent;white-space:nowrap;transition:transform .18s var(--ease),filter .18s}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}}
+
+/* Title block */
+.title{padding-block:26px 30px;border-bottom:1px solid var(--border)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.title h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;margin-top:10px}
+.title p{color:var(--muted);max-width:60ch;margin:14px 0 0;font-size:17px}
+.meta{margin-top:14px;font-size:13px;color:var(--faint)}
+
+/* Two-column body */
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding-block:34px 60px;align-items:start}
+.toc{position:sticky;top:18px;font-size:14px}
+.toc b{display:block;font-family:var(--font-head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--border)}
+.toc a{display:block;padding:5px 0 5px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;transition:color .15s,border-color .15s}
+.toc a:hover{color:var(--fg)}
+.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:500}
+.toc-m{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}
+  .toc{display:none}
+  .toc-m{display:block;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .toc-m summary{cursor:pointer;list-style:none;padding:13px 16px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  .toc-m summary::-webkit-details-marker{display:none}
+  .toc-m summary::after{content:"+";color:var(--muted);font-size:20px;line-height:1;transition:transform .25s var(--ease)}
+  .toc-m[open] summary::after{transform:rotate(45deg)}
+  .toc-m ol{margin:0;padding:0 16px 12px 36px;color:var(--muted)}
+  .toc-m a{display:block;padding:5px 0;text-decoration:none}
+}
+
+/* Content */
+.doc{min-width:0;max-width:720px}
+.doc section{padding-top:38px;scroll-margin-top:8px}
+.doc section:first-child{padding-top:0}
+.doc h2{font-size:clamp(23px,3.4vw,28px);display:flex;align-items:baseline;gap:12px}
+.doc h2 .n{font-size:14px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.doc h3{font-size:17px;margin-top:26px}
+.doc p{margin:10px 0 0}
+.doc ul,.doc ol{margin:10px 0 0;padding-left:1.3em}
+.doc li{margin-top:6px}
+.doc li::marker{color:var(--faint)}
+.doc ol.steps{list-style:none;padding:0;counter-reset:s}
+.doc ol.steps>li{counter-increment:s;position:relative;padding-left:42px;margin-top:14px}
+.doc ol.steps>li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:999px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--accent)}
+.ui{font-weight:600;white-space:nowrap}
+.dot{font-family:"KKDot",var(--font-head);text-transform:uppercase;letter-spacing:1.5px;font-size:.92em;white-space:nowrap}
+.lead-in{color:var(--muted)}
+
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:13px 16px;margin-top:16px;font-size:15px}
+.note.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.note svg{flex:none;margin-top:3px;width:18px;height:18px;color:var(--accent)}
+.note.warn svg{color:var(--warn)}
+.note b{font-weight:600}
+
+.tbl{margin-top:14px;overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);background:var(--surface-2)}
+td:first-child{font-weight:600;white-space:nowrap}
+
+.figs{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+figure{margin:0;width:min(100%,210px);background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;aspect-ratio:540/1140;object-fit:cover;object-position:top;background:var(--surface-2)}
+.figs.steps-shots figure{width:min(100%,300px)}
+.figs.steps-shots figure img{aspect-ratio:auto;object-fit:contain}
+figcaption{font-size:12.5px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--border)}
+
+.faq{margin-top:14px;border-top:1px solid var(--border)}
+.faq details{border-bottom:1px solid var(--border)}
+.faq summary{cursor:pointer;list-style:none;padding:14px 2px;font-weight:500;display:flex;justify-content:space-between;gap:12px;align-items:center;transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-size:20px;line-height:1;transition:transform .25s var(--ease),color .2s}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--accent)}
+.faq details>div{color:var(--muted);font-size:15px;margin:0 2px 16px}
+.faq details>div ul,.faq details>div ol{margin-top:6px}
+@media (hover:hover){.faq summary:hover{color:var(--accent)}}
+
+/* Phones. Nothing may be wider than the screen: button labels wrap, tables turn into stacked rows
+   (setting name above its description) instead of scrolling sideways, screenshots sit two-up. */
+@media (max-width:640px){
+  .ui,.dot{white-space:normal}
+  .note>div{min-width:0}
+  .title{padding-block:18px 24px}
+  .title p{font-size:16px}
+  .doc section{padding-top:32px}
+  .doc ol.steps>li{padding-left:38px}
+  .toc-m a{padding:9px 0}
+  .tbl{overflow-x:visible}
+  table{min-width:0;font-size:15px}
+  .tbl tr{display:block;padding:12px 14px;border-bottom:1px solid var(--border)}
+  .tbl tr:first-child{display:none}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{display:block;padding:0;border:0}
+  .tbl td:first-child{white-space:normal;margin-bottom:3px}
+  .tbl td+td{color:var(--muted)}
+  .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  figure{width:auto}
+  figcaption{padding:7px 10px}
+}
+@media (max-width:420px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .top{gap:.6rem;padding-block:14px}
+  .brand{gap:8px;min-width:0}
+  .brand b{font-size:17px;letter-spacing:1.5px}
+  .brand span{font-size:12px;white-space:nowrap}
+  .btn{font-size:13px;padding:.55em .95em}
+}
+/* Smallest phones: no room for the "User Manual" tag beside the logo — the eyebrow right below says it. */
+@media (max-width:350px){
+  .brand span{display:none}
+}
+/* Short landscape phones: the contents rail is already hidden; keep headings from eating the screen. */
+@media (max-height:480px) and (orientation:landscape){
+  .title h1{font-size:28px}
+  .title{padding-block:14px 18px}
+}
+
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+footer{padding-block:30px;border-top:1px solid var(--border)}
+footer p{font-size:12.5px;color:var(--faint);margin:0 0 6px}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:420px){.brand span{display:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap top">
+  <a class="brand" href="#top"><b>KlustrKast</b><span>User Manual · iPhone</span></a>
+</div>
+
+<div class="wrap title" id="top">
+  <div class="eyebrow">User Manual · iPhone</div>
+  <h1>From sign-in to your first ride with the map on your cluster.</h1>
+  <p>Everything in KlustrKast for iPhone, in the order you'll meet it: setup, connecting to the bike, full access, navigation, rides, music and calls, and what to do when something doesn't work.</p>
+  <div class="meta">KlustrKast for iPhone</div>
+</div>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contents">
+    <b>Contents</b>
+    <ol id="toc">
+      <li><a href="#need">What you need</a></li>
+      <li><a href="#install">Install &amp; sign in</a></li>
+      <li><a href="#setup">First-time setup</a></li>
+      <li><a href="#connect">Connect to your bike</a></li>
+      <li><a href="#locked">Auto-connect &amp; a locked phone</a></li>
+      <li><a href="#access">Full access</a></li>
+      <li><a href="#maps">Maps &amp; map providers</a></li>
+      <li><a href="#navigate">Navigate</a></li>
+      <li><a href="#cluster">Your cluster screen</a></li>
+      <li><a href="#fuel">Fuel stops</a></li>
+      <li><a href="#media">Music &amp; calls</a></li>
+      <li><a href="#rides">Rides</a></li>
+      <li><a href="#widgets">Widgets, Siri &amp; shortcuts</a></li>
+      <li><a href="#settings">Other settings</a></li>
+      <li><a href="#trouble">Troubleshooting</a></li>
+      <li><a href="#know">Good to know</a></li>
+    </ol>
+  </nav>
+
+  <main class="doc">
+    <details class="toc-m">
+      <summary>Contents</summary>
+      <ol>
+        <li><a href="#need">What you need</a></li>
+        <li><a href="#install">Install &amp; sign in</a></li>
+        <li><a href="#setup">First-time setup</a></li>
+        <li><a href="#connect">Connect to your bike</a></li>
+        <li><a href="#locked">Auto-connect &amp; a locked phone</a></li>
+        <li><a href="#access">Full access</a></li>
+        <li><a href="#maps">Maps &amp; map providers</a></li>
+        <li><a href="#navigate">Navigate</a></li>
+        <li><a href="#cluster">Your cluster screen</a></li>
+        <li><a href="#fuel">Fuel stops</a></li>
+        <li><a href="#media">Music &amp; calls</a></li>
+        <li><a href="#rides">Rides</a></li>
+        <li><a href="#widgets">Widgets, Siri &amp; shortcuts</a></li>
+        <li><a href="#settings">Other settings</a></li>
+        <li><a href="#trouble">Troubleshooting</a></li>
+        <li><a href="#know">Good to know</a></li>
+      </ol>
+    </details>
+
+    <section id="need">
+      <h2><span class="n">01</span>What you need</h2>
+      <ul>
+        <li>A supported motorcycle with the map-mirroring (Wi‑Fi) cluster: <b>RTX 300 TOP/BTO</b>, <b>RTR 160 4V TOP</b> or <b>RTR 200 4V TOP</b>.</li>
+        <li>An iPhone running <b>iOS 17 or newer</b>.</li>
+        <li>An Apple Account, to sign in.</li>
+        <li>Mobile data for planning routes and loading maps.</li>
+        <li>Optional: your own MapTiler, TomTom or Google Maps key. The app works without them. See <a href="#maps">Maps &amp; map providers</a>.</li>
+      </ul>
+      <div class="note warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <div><b>Ride first.</b> Set everything up while parked. Don't use the phone or the app while moving. Routes are suggestions, so always follow the road, signs and traffic laws.</div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2><span class="n">02</span>Install &amp; sign in</h2>
+      <ol class="steps">
+        <li>Install KlustrKast from the App Store. It is free to download.</li>
+        <li>Open it and tap <span class="ui">Sign in with Apple</span>. You can share your email address or let Apple hide it; both work.</li>
+      </ol>
+      <p class="lead-in">Signing in gives you a KlustrKast account. Keeping the map on your cluster needs <a href="#access">full access</a>, a one-time purchase you make after the app has reached your motorcycle.</p>
+      <p class="lead-in">Updates come through the App Store. Your rides and settings stay.</p>
+    </section>
+
+    <section id="setup">
+      <h2><span class="n">03</span>First-time setup</h2>
+      <h3>Your name and birthday</h3>
+      <p>On first launch, <span class="ui">What's your name?</span> asks for the name your cluster shows when your phone connects. Use up to 17 English letters, numbers and spaces. Tap <span class="ui">Continue</span>.</p>
+      <p>Add your <span class="ui">Birthday (optional)</span> (just the day and month) and the cluster wishes you a happy birthday on the day. Change either later in <span class="ui">Settings → Rider name &amp; birthday</span>; the cluster gets it the next time it connects.</p>
+
+      <h3>Pick your motorcycle</h3>
+      <p>Next, choose your bike under <span class="ui">Which motorcycle?</span> This matches the app to your cluster, calls and turn arrows. You can change it later in <span class="ui">Settings → My motorcycle</span>.</p>
+
+      <h3>Allow permissions</h3>
+      <p>The <span class="ui">Before your first ride</span> screen lists what the app needs. Tap <span class="ui">Allow</span> and accept each one, then <span class="ui">Start riding</span>. <span class="ui">Skip for now</span> lets you do it later in <span class="ui">Settings → Permissions</span>.</p>
+      <div class="tbl"><table>
+        <tr><th>Permission</th><th>What it's for</th></tr>
+        <tr><td>Location</td><td>Puts you on the map and follows your route. <b>While Using the App</b> is enough for riding, including with the screen off.</td></tr>
+        <tr><td>Location: Always <span style="font-weight:400;color:var(--muted)">(optional)</span></td><td>Only lets streaming start by itself when the bike turns on with the phone already in your pocket. See <a href="#locked">Auto-connect &amp; a locked phone</a>.</td></tr>
+        <tr><td>Bluetooth</td><td>Finds your bike and drives the turn arrow on the cluster.</td></tr>
+        <tr><td>Local Network</td><td>Sends the map picture to your cluster. iOS asks the first time you stream to the bike.</td></tr>
+        <tr><td>Notifications</td><td>Tells you when streaming stops because the bike couldn't be found.</td></tr>
+      </table></div>
+      <p class="lead-in">Two more are asked only when you first use the feature: <b>Apple Music</b>, to show the song that's playing and let the handlebar buttons control it, and <b>Photos</b>, when you pick a wallpaper or save a ride share card.</p>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div>The <span class="ui">Permissions</span> row only appears in Settings while something is still missing. If something was turned off earlier, iOS only lets you switch it back on in the iPhone's <span class="ui">Settings › KlustrKast</span>.</div>
+      </div>
+    </section>
+
+    <section id="connect">
+      <h2><span class="n">04</span>Connect to your bike</h2>
+      <p>The app reaches the bike over Bluetooth first, then sends the map over the bike's own Wi‑Fi. iOS doesn't let an app join a Wi‑Fi network by itself, so you join the bike's Wi‑Fi by hand <b>once</b>. After that your iPhone rejoins it on its own whenever the bike is on.</p>
+      <ol class="steps">
+        <li>Turn the bike's ignition on. Make sure <b>Bluetooth and Wi‑Fi</b> are on in your iPhone.</li>
+        <li>On the <span class="dot">Map</span> tab, switch on <span class="dot">Cluster streaming</span> at the top.</li>
+        <li>The first time, the <span class="ui">Join the bike's Wi‑Fi</span> sheet opens once the bike has sent its network name and password. Tap <span class="ui">Copy</span> to copy the password.</li>
+        <li>Tap <span class="ui">Open Settings</span>, go to <span class="ui">Wi‑Fi</span>, pick the network shown on the sheet and paste the password.</li>
+        <li>Come back to KlustrKast. Streaming starts by itself. If iOS asks to let KlustrKast find devices on your local network, allow it.</li>
+        <li>Wait for the switch to show <span class="dot">Active</span>. The cluster then switches from its normal view to KlustrKast.</li>
+        <li>Lock your phone and put it away. Streaming keeps running with the screen off.</li>
+      </ol>
+      <h3>Things to know</h3>
+      <ul>
+        <li><b>Your bike is remembered.</b> The first cluster you connect to becomes your bike, and the app ignores other clusters nearby. That's <span class="ui">Only connect to my motorcycle</span> in <span class="ui">Settings → My motorcycle</span>.</li>
+        <li><b>The join details stay available.</b> <span class="ui">Settings → Bike's Wi‑Fi → Show join details</span> shows the network name and password again.</li>
+        <li><b>Starting navigation switches streaming on for you.</b> You don't have to flip the switch first.</li>
+        <li><b>The cluster shows the map while you're navigating in KlustrKast.</b> Otherwise it shows your <a href="#cluster">idle wallpaper</a>, unless you turned on <span class="ui">Show the map when idle</span>.</li>
+        <li><b>If the link drops,</b> the app reconnects on its own. If it can't find the bike for 5 minutes it stops trying and tells you with a <span class="ui">Cluster not found</span> notification.</li>
+        <li><b>To stop,</b> switch <span class="dot">Cluster streaming</span> off.</li>
+      </ul>
+      <p>Changing bikes? Go to <span class="ui">Settings → My motorcycle → Forget this motorcycle</span>, then connect to the new one.</p>
+    </section>
+
+    <section id="locked">
+      <h2><span class="n">05</span>Auto-connect &amp; a locked phone</h2>
+      <h3>Riding with the phone locked</h3>
+      <p>Start streaming in KlustrKast, then lock the phone. The cluster map keeps going, and iOS shows a blue location pill while it does. Location set to <b>While Using the App</b> is enough for this.</p>
+      <h3>Auto-connect</h3>
+      <p>Set your bike up once: switch <span class="dot">Cluster streaming</span> on and join the bike's Wi‑Fi. After that the switch stays on. KlustrKast waits for your bike and starts streaming when you switch the bike on, even with the phone locked in your pocket. Waiting uses no location and almost no battery. The switch shows <span class="dot">Waiting</span> while it waits.</p>
+      <p>Switch <span class="dot">Cluster streaming</span> off to stop waiting. It then stays off until you switch it on again. You can turn the whole feature off in <span class="ui">Settings → Auto-connect</span>.</p>
+      <p>For streaming to start while the phone is locked:</p>
+      <ol>
+        <li>Set Location to <b>Always</b> (<span class="ui">Settings → Auto-connect → Allow location Always</span>). With While Using, iOS may only let streaming start once you open KlustrKast.</li>
+        <li>Your iPhone must have joined the bike's Wi‑Fi once. It rejoins by itself, which can take a minute while locked, and it will not leave another Wi‑Fi it is already on (your home Wi‑Fi, for example) until that is out of range.</li>
+        <li>Don't swipe KlustrKast away in the app switcher. iOS then stops it until you open it again.</li>
+        <li>After restarting the phone, open KlustrKast once.</li>
+      </ol>
+    </section>
+
+    <section id="access">
+      <h2><span class="n">06</span>Full access</h2>
+      <p>KlustrKast is free to download. Keeping the map on your cluster needs <b>one purchase</b>, made through the App Store. You pay once. There is no subscription.</p>
+      <ol class="steps">
+        <li>Sign in and <a href="#connect">connect to your motorcycle</a>. Nothing is paid yet.</li>
+        <li>The map shows on the cluster for up to <b>one minute</b> as a preview, so you can see that it works with your bike.</li>
+        <li>The <span class="ui">Unlock KlustrKast</span> screen then opens. It shows the price. Tap <span class="ui">Unlock for …</span> and confirm with the App Store.</li>
+        <li>Streaming switches back on by itself and stays unlocked.</li>
+      </ol>
+      <ul>
+        <li><b>Not ready?</b> Tap <span class="ui">Not now</span>. Once the preview is used, the screen comes back each time the app connects to the motorcycle.</li>
+        <li><b>From Settings.</b> <span class="ui">Settings → Full access</span> opens the same screen at any time, with or without a motorcycle nearby. Once you've bought it, that row says <span class="ui">Unlocked</span>.</li>
+        <li><b>New iPhone, or reinstalled?</b> Tap <span class="ui">Restore purchase</span>. The purchase belongs to your Apple Account, so you never pay twice.</li>
+        <li><b>Waiting for approval?</b> If the purchase needs someone's approval, KlustrKast unlocks as soon as it goes through.</li>
+      </ul>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div>The purchase works with the motorcycles listed in <a href="#need">What you need</a>. Use the preview to check yours before you pay.</div>
+      </div>
+    </section>
+
+    <section id="maps">
+      <h2><span class="n">07</span>Maps &amp; map providers</h2>
+      <p>Choose where maps, routes and place search come from in <span class="ui">Settings → Map provider</span>. Reopen the map or restart streaming to apply a change.</p>
+      <div class="tbl"><table>
+        <tr><th>Provider</th><th>What you get</th></tr>
+        <tr><td>Apple Maps + OpenStreetMap</td><td>The one the app starts with. Apple's map on the phone, Apple routes for Normal guidance (with a traffic-aware arrival time) and Apple place search. The cluster shows an OpenStreetMap map with your route on it. No key needed.</td></tr>
+        <tr><td>MapTiler + TomTom</td><td>MapTiler maps, with TomTom routing, live traffic and place search, using your own free keys. With no key added it uses a basic OpenStreetMap map on the phone and the cluster, and free open routing.</td></tr>
+        <tr><td>Google</td><td>Google maps on the phone and the cluster, Google routes with traffic and Google place search, using your own Google Maps key. Google bills that key for what you use. If Google can't be reached, MapTiler + TomTom is used for that request.</td></tr>
+      </table></div>
+      <h3 id="keys">API keys</h3>
+      <p>Optional. <span class="ui">Settings → API keys</span> has a page for each key: paste it and tap <span class="ui">Save</span>, or tap <span class="ui">Get a key</span> to open the provider's site. Keys are stored on this phone only. Each page also counts the requests this phone made with that key, <span class="ui">Today</span> and <span class="ui">This month</span>; your provider's own console is the real bill.</p>
+      <div class="tbl"><table>
+        <tr><th>Key</th><th>What it gives you</th></tr>
+        <tr><td>MapTiler key</td><td>Detailed maps and the <span class="ui">Map style</span> choices. Free at cloud.maptiler.com.</td></tr>
+        <tr><td>TomTom key</td><td>TomTom routing, live traffic and richer place search. Free at developer.tomtom.com (20,000 requests a month).</td></tr>
+        <tr><td>Google Maps key</td><td>Lets you choose Google under <span class="ui">Map provider</span>.</td></tr>
+      </table></div>
+      <h3>Map style</h3>
+      <p><span class="ui">Settings → Map style</span> sets the look of the map. The styles need a MapTiler key. A dark version switches in at night when the style has one; a <b>*</b> marks a style with no dark version. With the Apple Maps provider the phone shows Apple's map, which follows the phone's light or dark look, and the styles apply to the cluster.</p>
+    </section>
+
+    <section id="navigate">
+      <h2><span class="n">08</span>Navigate</h2>
+      <h3>Choose a destination</h3>
+      <ul>
+        <li><b>Search:</b> type at least 3 letters in <span class="ui">Where to?</span> and pick a result. Earlier places appear when you tap the box, and you can remove them.</li>
+        <li><b>Long-press the map</b> to drop a pin there.</li>
+        <li><b>Share from Google Maps:</b> in Google Maps tap <span class="ui">Share</span> and choose KlustrKast. The place opens as a route preview.</li>
+        <li><b>Home and Office:</b> tap the <span class="ui">Home</span> or <span class="ui">Office</span> chip under the search box.</li>
+      </ul>
+      <h3>Save Home and Office</h3>
+      <p>Press and hold the spot on the map for <b>3 seconds</b>, then choose <span class="ui">Home</span> or <span class="ui">Office</span>. To change one later, hold the new spot and save again.</p>
+
+      <h3>Pick a route and go</h3>
+      <ol class="steps">
+        <li>The preview lists the <span class="ui">Fastest</span> route and any alternatives, labelled by how much longer they take, such as <span class="ui">+5 min</span>.</li>
+        <li>Tap a route to select it. It's highlighted on the map.</li>
+        <li>To change how the route is planned, tap <span class="ui">Normal</span> or <span class="ui">2W</span> above the routes. 2W avoids roads motorcycles aren't allowed on. The routes are planned again when you switch. This is the same setting as <span class="ui">Settings → Route guidance</span>.</li>
+        <li>Tap <span class="ui">Start navigation</span>.</li>
+      </ol>
+      <p class="lead-in">Before your first guided ride, <span class="ui">Before you ride</span> shows a short safety notice. Tap <span class="ui">I understand</span> to go on. It is asked once.</p>
+      <p class="lead-in">If no MapTiler key is set, <span class="ui">Start navigation</span> may first show <span class="ui">Add a MapTiler key</span>. Tap <span class="ui">Continue without</span> to ride without one.</p>
+
+      <h3>While riding</h3>
+      <ul>
+        <li>The cluster shows the map with the turn arrow and distance.</li>
+        <li>If you leave the route, it reroutes automatically.</li>
+        <li>With <a href="#settings">live traffic</a> on, slow stretches of your route are drawn in amber and jams in red.</li>
+        <li>If you move the map by hand, tap <span class="ui">Re-center</span> to follow your position again.</li>
+        <li>The next turn also shows on the Lock Screen and in the Dynamic Island. Tapping it opens the app.</li>
+        <li>When you arrive, the banner shows <span class="ui">Location reached</span>.</li>
+      </ul>
+      <h3>Voice guidance</h3>
+      <p>While navigating, tap the speaker button to open <span class="ui">Voice guidance</span>, and under <span class="ui">Announcements</span> choose <span class="ui">Off</span>, <span class="ui">Alerts</span> (speaks once at the turn) or <span class="ui">Full</span> (an early heads-up plus a reminder at the turn). Voice plays through your helmet headset when one is connected, and lowers your music while it speaks.</p>
+      <h3>End navigation</h3>
+      <p>Tap <span class="ui">End</span> in the app. Ending navigation doesn't disconnect the cluster. Switch <span class="dot">Cluster streaming</span> off for that.</p>
+    </section>
+
+    <section id="cluster">
+      <h2><span class="n">09</span>Your cluster screen</h2>
+      <p>These are under <span class="ui">Settings → Cluster</span>.</p>
+      <div class="tbl"><table>
+        <tr><th>Setting</th><th>What it does</th></tr>
+        <tr><td>Cluster stream</td><td><b>Frame rate</b>: <i>Low (4 fps)</i> or <i>High (9 fps)</i>. <b>Map view</b>: <i>Speed-based (auto)</i>, which zooms out on the highway, in through town and in near a turn, or a fixed <i>Zoom 13</i> to <i>Zoom 17</i>. <b>Map tilt</b>: 0° is flat, up to 60° for a forward 3D view.</td></tr>
+        <tr><td>Show road details</td><td>In <span class="ui">Cluster stream</span>. Off gives a distraction-free map with a plain arrow: no road name, turn distance or turn arrows.</td></tr>
+        <tr><td>Cluster widgets</td><td>Up to four live readouts beside the map, two per side: Widgets 1 and 2 on the right, 3 and 4 on the left. Choose from RPM, Voltage, Throttle %, Fuel %, GPS Speed, Altitude, Fuel Economy, Odometer, Range (km), Temperature and Lean, or None. Readings marked <i>(estimate)</i> are approximate.</td></tr>
+        <tr><td>Dark mode</td><td>For the cluster map only; the app and the phone map follow your phone's own look. <i>Auto (match bike)</i> follows the bike. Or choose <i>Never</i>, <i>Forever</i>, or <i>Custom</i> and set the <i>From</i> and <i>To</i> hours.</td></tr>
+        <tr><td>Idle wallpaper</td><td>What the cluster shows when you're not navigating. Pick a photo and drag to frame it, or use an animated GIF that is already the size shown on that page. A GIF uses more battery than a still photo. Turn on <span class="ui">Show the map when idle</span> to see the map and your position from the moment streaming starts, with no route needed.</td></tr>
+      </table></div>
+    </section>
+
+    <section id="fuel">
+      <h2><span class="n">10</span>Fuel stops</h2>
+      <ul>
+        <li><b>Any time:</b> tap the fuel-pump button on the map to show petrol pumps on the phone and the cluster. Tap again to hide them.</li>
+        <li><b>Automatically when low:</b> when the bike's fuel drops to the level you set, pump markers appear on the cluster by themselves.</li>
+      </ul>
+      <p>Set this up in <span class="ui">Settings → Fuel stations</span>: <span class="ui">Show pumps when low</span> and its slider for the low-fuel level, your <span class="ui">Preferred brands</span>, and <span class="ui">Always show on cluster</span> if you want pumps visible on the cluster all the time. If none of your preferred brands are nearby, all pumps are shown so you're never stuck.</p>
+    </section>
+
+    <section id="media">
+      <h2><span class="n">11</span>Music &amp; calls</h2>
+      <h3>Music</h3>
+      <ul>
+        <li>On iPhone, KlustrKast can show and control <b>Apple Music</b> only. Other players show no track and don't answer the handlebar buttons. This is an iPhone limit.</li>
+        <li>With Apple Music, the handlebar music buttons play, pause and skip tracks.</li>
+        <li>In <span class="ui">Settings → Music</span>, choose where the track shows: <span class="ui">On the cluster</span> (the bike's own music screen), <span class="ui">On the map bar</span> (along the bottom of the cluster map) or <span class="ui">Don't show</span>.</li>
+        <li>The RTR 160 4V TOP and RTR 200 4V TOP have no music screen on the cluster, so the track and artist show on the map bar.</li>
+      </ul>
+      <h3>Calls</h3>
+      <ul>
+        <li>A call shows on the cluster as <b>Call</b>. iPhone doesn't tell apps who is calling, so the name isn't shown.</li>
+        <li>The handlebar joystick can't answer or end a call on iPhone. Use the phone or your headset.</li>
+        <li>In <span class="ui">Settings → Calls</span>, choose <span class="ui">On the cluster</span> (the bike's own call screen; the map stays up), <span class="ui">On the map bar</span> or <span class="ui">Don't show</span> (nothing about calls on the cluster or the app's map; your phone still rings as usual).</li>
+      </ul>
+      <h3>Virtual buzzer</h3>
+      <p>An optional sound and reminder for your indicators. It's off until you turn on <span class="ui">Settings → Virtual buzzer → Enable virtual buzzer</span>.</p>
+      <ul>
+        <li><b>Indicator sound:</b> a car-style tick-tock from the phone whenever left, right or hazards are on. It plays even with the silent switch on, through your helmet headset when one is connected, and your music keeps playing underneath.</li>
+        <li><b>Left-on warning:</b> if you leave an indicator on while riding, an orange <span class="ui">INDICATOR ON</span> bar appears at the top of the cluster map until you switch it off. Waiting at a signal, or hazards, never trigger it.</li>
+        <li><b>Pause music if I miss it:</b> Apple Music is paused to get your attention, and plays again once the indicator is off. Other players keep playing.</li>
+      </ul>
+    </section>
+
+    <section id="rides">
+      <h2><span class="n">12</span>Rides</h2>
+      <p>Rides record automatically while you navigate or stream to the cluster. There's nothing to start or stop. Very short trips (under about 500 m) aren't kept.</p>
+      <h3>Look back at a ride</h3>
+      <p>Open the <span class="dot">Rides</span> tab and tap a ride to see its route, distance, duration, speeds and elevation gain. With the cluster connected you also get odometer, fuel used, economy and RPM. The page also shows your lean angle, an estimate from the phone's motion sensor. <span class="ui">Replay the route</span> draws the ride again on the map.</p>
+      <h3>Manage rides</h3>
+      <ul>
+        <li><b>Rename:</b> open a ride and tap <span class="ui">Rename</span>. <span class="ui">Settings → Ride tracking → Re-name existing rides by area</span> names your saved rides after the area they were in.</li>
+        <li><b>Merge:</b> long-press a ride, select the others, then merge them.</li>
+        <li><b>Delete:</b> delete a ride, then confirm.</li>
+        <li><b>Back up or move phones:</b> on the Rides tab open the <span class="ui">More</span> menu, then <span class="ui">Export rides…</span> to save a file, and <span class="ui">Import rides…</span> on the new phone.</li>
+      </ul>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div><b>Deleting is permanent.</b> The app asks you to confirm before deleting a ride, and before <span class="ui">Settings → Ride tracking → Clear ride history</span> removes all of them. Export first if you want a copy.</div>
+      </div>
+      <h3>Share a ride</h3>
+      <ol class="steps">
+        <li>Open a ride and tap <span class="ui">Share</span>.</li>
+        <li>Shape the card with the four tabs: <span class="ui">Image</span> (add your own photo), <span class="ui">Style</span> (font, <span class="ui">Panel</span>: Light, Glass or Map, and <span class="ui">Story 9:16</span> or <span class="ui">Square 1:1</span>), <span class="ui">Stats</span> (which numbers to show) and <span class="ui">Route</span> (line colour).</li>
+        <li>Drag to move and pinch to resize in the preview.</li>
+        <li>Tap <span class="ui">Share</span> to send it to another app, or <span class="ui">Download</span> to save it to your photos. An <span class="ui">Instagram</span> button opens it as a Story where that is available.</li>
+      </ol>
+      <p class="lead-in"><span class="ui">Hide start &amp; end</span> (under Route) trims about 200 m off each end, so the card doesn't reveal your home or workplace.</p>
+      <p class="lead-in">To stop recording, turn off <span class="ui">Settings → Ride tracking → Log my rides</span>. Past rides stay.</p>
+    </section>
+
+    <section id="widgets">
+      <h2><span class="n">13</span>Widgets, Siri &amp; shortcuts</h2>
+      <h3>Home Screen and Lock Screen widgets</h3>
+      <p>Touch and hold an empty area of the Home Screen, tap the add button, and find KlustrKast.</p>
+      <div class="tbl"><table>
+        <tr><th>Widget</th><th>What it does</th></tr>
+        <tr><td>Cluster streaming</td><td>One button that shows whether streaming is on, and switches it on or off. Also comes in Lock Screen sizes.</td></tr>
+        <tr><td>KlustrKast</td><td>The same streaming button, plus <b>Home</b> and <b>Office</b>, which start the ride there on the fastest route.</td></tr>
+      </table></div>
+      <p class="lead-in">Tapping a widget opens KlustrKast, which then does it.</p>
+      <h3>App icon shortcuts</h3>
+      <p>Touch and hold the KlustrKast app icon for <span class="ui">Navigate Home</span> and <span class="ui">Navigate to Office</span>. Both need Home and Office <a href="#navigate">saved</a> first.</p>
+      <h3>Siri commands</h3>
+      <p>In <span class="ui">Settings → Siri commands</span>, pick a command, tap <span class="ui">Add to Siri</span> and record a phrase for it. Say the phrase to Siri, from the phone or a headset, and KlustrKast opens and does it. With the phone locked, Siri asks you to unlock it first.</p>
+      <div class="tbl"><table>
+        <tr><th>Command</th><th>What it does</th></tr>
+        <tr><td>Start cluster streaming</td><td>Switches streaming on.</td></tr>
+        <tr><td>Stop cluster streaming</td><td>Switches streaming off.</td></tr>
+        <tr><td>Ride home</td><td>Starts the ride to Home on the fastest route. Needs Home saved.</td></tr>
+        <tr><td>Ride to office</td><td>Starts the ride to Office on the fastest route. Needs Office saved.</td></tr>
+      </table></div>
+    </section>
+
+    <section id="settings">
+      <h2><span class="n">14</span>Other settings</h2>
+      <div class="tbl"><table>
+        <tr><th>Setting</th><th>What it does</th></tr>
+        <tr><td>Live traffic</td><td>Needs a TomTom key, or Google as the map provider. <i>Show traffic</i> colours the slow (amber) and jammed (red) stretches of your route, and re-times the route every 20 minutes while you navigate. Off: the route is fetched once and kept the whole way.</td></tr>
+        <tr><td>Route guidance</td><td><b>Normal guidance</b> is standard road routing, quicker to plan and right for almost every ride. <b>2W guidance</b> avoids roads motorcycles aren't allowed on, such as expressways. It is slower to plan, so switch to it only if Normal sends you down a road you can't ride. It applies to the next route you plan (or the next reroute). You can also switch it on the route preview.</td></tr>
+        <tr><td>Fuel stations</td><td>See <a href="#fuel">Fuel stops</a>.</td></tr>
+        <tr><td>Map cache</td><td>Map areas you ride through are kept on the phone so the same area loads next time without signal. <i>Clear map cache</i> frees the space.</td></tr>
+        <tr><td>Bike's Wi‑Fi</td><td>Shows whether the phone is on the bike's Wi‑Fi, and the join details. See <a href="#connect">Connect to your bike</a>.</td></tr>
+        <tr><td>Auto-connect</td><td>See <a href="#locked">Auto-connect &amp; a locked phone</a>.</td></tr>
+        <tr><td>Full access</td><td>The one-time purchase, or that it is unlocked. See <a href="#access">Full access</a>.</td></tr>
+        <tr><td>About</td><td>Opens this manual, the <a href="privacy">privacy policy</a>, the <a href="terms">terms of use</a> and the open-source licences.</td></tr>
+        <tr><td>Account</td><td>At the bottom of Settings: who's signed in and the app version. <span class="dot">Logout</span> signs you out. <span class="dot">Delete account</span> permanently deletes your KlustrKast account and everything stored with it, and all rides, settings and saved places on this phone. It can't be undone. A purchase stays with your Apple Account: sign in again and tap <span class="ui">Restore purchase</span>. Export your rides first if you want to keep them.</td></tr>
+      </table></div>
+    </section>
+
+    <section id="trouble">
+      <h2><span class="n">15</span>Troubleshooting</h2>
+      <div class="faq">
+        <details><summary>The cluster won't connect</summary><div>
+          <ol>
+            <li>Check the ignition is on, and that both Bluetooth and Wi‑Fi are on in your iPhone.</li>
+            <li>Check the phone has joined the bike's Wi‑Fi: Settings → Bike's Wi‑Fi. If it says <b>Not joined</b>, tap <b>Show join details</b> and join it in the iPhone's Settings › Wi‑Fi.</li>
+            <li>Check Bluetooth and Local Network are allowed for KlustrKast in the iPhone's Settings › KlustrKast.</li>
+            <li>Turn the ignition off, wait a few seconds, turn it on, and switch streaming on again.</li>
+            <li>New or different bike? Use Settings → My motorcycle → <b>Forget this motorcycle</b>.</li>
+          </ol>
+          The app keeps trying for 5 minutes before it stops.
+        </div></details>
+        <details><summary>It doesn't start by itself when I switch the bike on</summary><div>
+          Check <b>Auto-connect</b> is on in Settings and that <b>Cluster streaming</b> was left on. For it to start while the phone is locked, set Location to <b>Always</b>, don't swipe KlustrKast away in the app switcher, and open it once after restarting the phone. If the phone is on another Wi‑Fi, such as your home Wi‑Fi, it only moves to the bike's once that is out of range.
+        </div></details>
+        <details><summary>The cluster shows my wallpaper, not the map</summary><div>
+          That's expected when you aren't navigating. Start a route in KlustrKast and the map appears, or turn on <b>Show the map when idle</b> under Settings → Idle wallpaper.
+        </div></details>
+        <details><summary>Streaming stopped and the Unlock KlustrKast screen opened</summary><div>
+          The one-minute preview is over. Buy full access on that screen, or tap <b>Restore purchase</b> if you already bought it with this Apple Account. See <a href="#access">Full access</a>.
+        </div></details>
+        <details><summary>The price doesn't load, or the purchase doesn't go through</summary><div>
+          Check your internet connection and tap <b>Try again</b>. While the phone is on the bike's Wi‑Fi, it needs mobile data to reach the App Store. If you were charged but the app is still locked, tap <b>Restore purchase</b>.
+        </div></details>
+        <details><summary>No song on the cluster, or the buttons don't control my music</summary><div>
+          On iPhone only Apple Music can be shown and controlled. Allow KlustrKast to use Apple Music when iOS asks, or in the iPhone's Settings › KlustrKast.
+        </div></details>
+        <details><summary>The cluster shows "Call" instead of the caller's name</summary><div>
+          That's an iPhone limit: iOS doesn't tell apps who is calling. Answer with the phone or your headset.
+        </div></details>
+        <details><summary>Live traffic is on, but my route is all one colour</summary><div>
+          Only stretches where traffic adds a delay are coloured. Check that a TomTom key is saved in Settings → API keys (or that Google is your map provider) and that <b>Show traffic</b> is on in Settings → Live traffic.
+        </div></details>
+        <details><summary>The map style doesn't change</summary><div>
+          Map styles need a MapTiler key: add one in Settings → API keys → <b>MapTiler key</b>. After changing the style or a key, reopen the map or switch streaming off and on. With the Apple Maps provider, the style changes the cluster's map, not the phone's.
+        </div></details>
+        <details><summary>The app says this version is no longer supported</summary><div>
+          Update KlustrKast from the App Store. Your rides and settings are kept.
+        </div></details>
+        <details><summary>How do I report a problem?</summary><div>
+          On the Rides tab open <b>More</b> → <b>Export rides…</b> and send us the file, with your iPhone model, your bike, and what happened. Email <a href="mailto:hello.geargyani@gmail.com">hello.geargyani@gmail.com</a>, or message <a href="https://www.instagram.com/geargyani/" target="_blank" rel="noopener">@geargyani</a> on Instagram.
+        </div></details>
+      </div>
+    </section>
+
+    <section id="know">
+      <h2><span class="n">16</span>Good to know</h2>
+      <div class="note warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <div><b>YOUR USE OF THIS REAL TIME ROUTE GUIDANCE APPLICATION IS AT YOUR SOLE RISK. LOCATION DATA MAY NOT BE ACCURATE.</b></div>
+      </div>
+      <ul>
+        <li>Set your destination before you set off. Never handle your phone or the app while riding. Routes, distances and arrival times can be wrong, late or incomplete.</li>
+        <li>The app keeps your latest 100 rides. Older ones are removed automatically, so export if you want to keep everything.</li>
+        <li>KlustrKast only displays information on the cluster. It doesn't change anything on the bike.</li>
+        <li>There are no ads. Your rides are stored on your phone, not on our servers. Once you have full access, the app sends connection-error reports so problems can be found and fixed.</li>
+        <li>API keys you add stay on your phone. Requests made with them count against your own account with that provider, and Google charges your account for what you use.</li>
+        <li>KlustrKast is provided as-is, with no warranty. See the <a href="terms">Terms of use</a> and the <a href="privacy">Privacy policy</a>.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<div class="wrap">
+  <footer>
+    <p>KlustrKast is an independent project. It is not affiliated with, endorsed by or sponsored by any vehicle manufacturer. Motorcycle model names are used here only to say which motorcycles KlustrKast works with. Other brand names belong to their owners.</p>
+    <p><a href="manual">User manual</a> · <a href="privacy">Privacy</a> · <a href="terms">Terms</a> · <a href="https://www.instagram.com/geargyani/" target="_blank" rel="noopener">@geargyani</a></p>
+  </footer>
+</div>
+
+<script>
+/* Highlight the section in view in the contents rail; close the phone contents after a tap. */
+(function(){
+  var links=Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        links.forEach(function(a){a.classList.remove('on');});
+        var a=map[e.target.id];if(a)a.classList.add('on');
+      });
+    },{rootMargin:'-10% 0px -75% 0px'});
+    Array.prototype.forEach.call(document.querySelectorAll('.doc section'),function(s){io.observe(s);});
+  }
+  var m=document.querySelector('.toc-m');
+  if(m)m.addEventListener('click',function(e){if(e.target.tagName==='A')m.open=false;});
+})();
+</script>
+</body>
+</html>
