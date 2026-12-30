@@ -214,7 +214,7 @@ footer a{color:var(--muted)}
   <div class="eyebrow">Privacy policy</div>
   <h1>What the apps collect, and what stays on your phone.</h1>
   <p>Your rides and location stay on your phone. Here's the small account record we keep, why, and how to delete it.</p>
-  <div class="meta">Applies to KlustrKast and KlustrLink · Effective 1 December 2026</div>
+  <div class="meta">Applies to KlustrKast and KlustrLink · Effective 30 December 2026</div>
 </div>
 
 <div class="wrap layout">
@@ -255,7 +255,7 @@ footer a{color:var(--muted)}
 
     <section id="who">
       <h2><span class="n">1</span>Who we are</h2>
-      <p>KlustrKast and KlustrLink (“the apps”) are Android apps that show navigation and ride information on a motorcycle's instrument cluster. They are made and run by <b>GearGyani</b> (“we”, “us”), an independent developer in India. GearGyani decides what data the apps handle and why, and is responsible for it under India's Digital Personal Data Protection Act, 2023.</p>
+      <p>KlustrKast and KlustrLink (“the apps”) are Android apps that show navigation and ride information on a motorcycle's instrument cluster. KlustrKast is also made for iPhone; where the iPhone app differs, this policy says so. They are made and run by <b>GearGyani</b> (“we”, “us”), an independent developer in India. GearGyani decides what data the apps handle and why, and is responsible for it under India's Digital Personal Data Protection Act, 2023.</p>
       <p>Questions, requests or complaints about your data: <a href="mailto:hello.geargyani@gmail.com">hello.geargyani@gmail.com</a>.</p>
     </section>
 
@@ -275,11 +275,12 @@ footer a{color:var(--muted)}
       <div class="tbl two"><table>
         <tr><th>Data</th><th>Why</th></tr>
         <tr><td><b>Google sign-in:</b> your email address, Google account ID, and the name and profile photo Google provides</td><td>To check that you've been invited, and to show who's signed in.</td></tr>
+        <tr><td><b>Sign in with Apple</b> (KlustrKast for iPhone): your email address, or the private relay address Apple gives you if you choose to hide it, your Apple account ID, and your name if you share it</td><td>To sign you in and to show who's signed in.</td></tr>
         <tr><td><b>Rider profile:</b> the rider name you enter, your birthday (day and month only, no year) and your motorcycle model</td><td>The name and birthday greeting are shown on your motorcycle's display; the model sets up the right display for your bike. Kept with your account so they follow you to a new phone.</td></tr>
-        <tr><td><b>Access record:</b> whether your access is active, trial start and end dates, when the app was last opened, and the app version</td><td>To manage invitations and trials, and to help when you ask for support.</td></tr>
+        <tr><td><b>Access record:</b> whether your access is active, trial start and end dates, when the app was last opened, the app version and, for an account made in the iPhone app, when it was made</td><td>To manage invitations and trials, and to help when you ask for support.</td></tr>
         <tr><td><b>Connected bikes:</b> the Bluetooth names of up to two instrument clusters you've connected</td><td>Each account can be used with at most two motorcycles.</td></tr>
         <tr><td><b>Error reports:</b> the technical text of the latest crash or connection error, its time and the app version</td><td>To find and fix bugs. Reports contain no location, ride or contact data. Each new report replaces the previous one.</td></tr>
-        <tr><td><b>App checks:</b> a Firebase installation ID, Google Play Integrity results and the app's remote settings</td><td>To confirm requests come from a genuine copy of the app on a genuine device, and to switch features on or off without an update.</td></tr>
+        <tr><td><b>App checks:</b> a Firebase installation ID, Google Play Integrity results (on iPhone, Apple's App Attest results) and the app's remote settings</td><td>To confirm requests come from a genuine copy of the app on a genuine device, and to switch features on or off without an update.</td></tr>
       </table></div>
       <p>We rely on your consent, given when you sign in and fill in your profile. You can withdraw it at any time by deleting your account (see <a href="#rights">Your rights</a>).</p>
     </section>
@@ -292,6 +293,7 @@ footer a{color:var(--muted)}
         <li><b>Notifications:</b> to show the song that's playing, the caller's name, and in KlustrLink the turn-by-turn directions from Google Maps' navigation notification. Notification text isn't stored or sent anywhere except your motorcycle's display.</li>
         <li><b>Phone calls:</b> to show incoming calls on your motorcycle and let you answer or reject them from the handlebar.</li>
         <li><b>Bluetooth and nearby devices:</b> to find and connect to your motorcycle.</li>
+        <li><b>On iPhone:</b> KlustrKast can't read other apps' notifications. It shows the song that's playing where iPhone makes it available, and it can tell that a call is ringing or in progress but not who is calling.</li>
         <li><b>Settings, saved places and API keys</b> you enter are stored on your phone only.</li>
       </ul>
       <p>Ride files you export and ride cards you share go wherever you choose to send them.</p>
@@ -302,13 +304,13 @@ footer a{color:var(--muted)}
       <p>To draw maps, plan routes and look up places, the apps request data directly from these services. Each one receives your phone's IP address and only what the request needs. We don't receive these requests.</p>
       <div class="tbl"><table>
         <tr><th>For</th><th>Service</th><th>What it receives</th></tr>
-        <tr><td>Map images</td><td>OpenFreeMap; in KlustrKast also MapTiler, Google Maps Platform and TomTom if you add your own key for them</td><td>The map area being shown</td></tr>
-        <tr><td>Routes (KlustrKast)</td><td>Google Routes or TomTom (with your key), or the public OSRM and Valhalla routing servers</td><td>Start, destination and route points</td></tr>
-        <tr><td>Place search and ride names</td><td>Google Places or TomTom Search (KlustrKast, with your key), Photon (Komoot) and Nominatim (OpenStreetMap)</td><td>What you search for, or a ride's start or end area so it can be named</td></tr>
+        <tr><td>Map images</td><td>OpenFreeMap; in KlustrKast also MapTiler, Google Maps Platform and TomTom if you add your own key for them, and Apple Maps on iPhone</td><td>The map area being shown</td></tr>
+        <tr><td>Routes (KlustrKast)</td><td>Google Routes or TomTom (with your key), Apple Maps (on iPhone), or the public OSRM and Valhalla routing servers</td><td>Start, destination and route points</td></tr>
+        <tr><td>Place search and ride names</td><td>Google Places or TomTom Search (KlustrKast, with your key), Apple Maps (KlustrKast for iPhone), Photon (Komoot) and Nominatim (OpenStreetMap)</td><td>What you search for, or a ride's start or end area so it can be named</td></tr>
         <tr><td>Fuel stations (KlustrKast)</td><td>Overpass API servers (OpenStreetMap data)</td><td>The area around you</td></tr>
         <tr><td>Weather (KlustrKast)</td><td>MET Norway</td><td>Your location rounded to about 1 km</td></tr>
         <tr><td>Shared Google Maps links (KlustrKast)</td><td>Google's link service, with Cloudflare or Google secure DNS</td><td>The link you open</td></tr>
-        <tr><td>Sign-in and account record</td><td>Google Firebase</td><td>The data in <a href="#collect">What we collect</a></td></tr>
+        <tr><td>Sign-in and account record</td><td>Google Firebase; Apple, when you use Sign in with Apple</td><td>The data in <a href="#collect">What we collect</a></td></tr>
       </table></div>
       <p>Each service has its own privacy policy. When you use your own Google, TomTom or MapTiler key, those requests are made under your account with that provider and its terms apply.</p>
     </section>
@@ -323,7 +325,7 @@ footer a{color:var(--muted)}
       <ul>
         <li>Your account record is stored on Google Firebase servers, which may be outside India. It's sent over encrypted connections, and the server rules let each rider read only their own record.</li>
         <li>We keep it while you have an account. If your access or trial ends, the record stays so your access can be restored, until you delete your account or ask us to.</li>
-        <li>When you delete your account, your record and sign-in account are deleted straight away. See <a href="delete-account">Delete your account</a>.</li>
+        <li>When you delete your account, your record and sign-in account are deleted straight away. On iPhone this also ends the app's Sign in with Apple link. See <a href="delete-account">Delete your account</a>.</li>
       </ul>
     </section>
 
