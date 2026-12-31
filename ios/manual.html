@@ -335,8 +335,8 @@ footer a{color:var(--muted)}
       <div class="tbl"><table>
         <tr><th>Provider</th><th>What you get</th></tr>
         <tr><td>Apple Maps + OpenStreetMap</td><td>The one the app starts with. Apple's map on the phone, Apple routes for Normal guidance (with a traffic-aware arrival time) and Apple place search. The cluster shows an OpenStreetMap map with your route on it. No key needed.</td></tr>
-        <tr><td>MapTiler + TomTom</td><td>MapTiler maps, with TomTom routing, live traffic and place search, using your own free keys. It needs a MapTiler key: until one is saved in <span class="ui">Settings → API keys</span> this choice is locked, and tapping it tells you to add the key. If you remove the key later, the app goes back to Apple Maps + OpenStreetMap.</td></tr>
-        <tr><td>Google</td><td>Google maps on the phone and the cluster, Google routes with traffic and Google place search, using your own Google Maps key. Locked until that key is saved. Google bills that key for what you use. If Google can't be reached, MapTiler + TomTom is used for that request.</td></tr>
+        <tr><td>MapTiler</td><td>MapTiler maps, with TomTom routing, live traffic and place search, using your own free keys. It needs a MapTiler key: until one is saved in <span class="ui">Settings → API keys</span> this choice is locked, and tapping it tells you to add the key. If you remove the key later, the app goes back to Apple Maps + OpenStreetMap.</td></tr>
+        <tr><td>Google</td><td>Google maps on the phone and the cluster, Google routes with traffic and Google place search, using your own Google Maps key. Locked until that key is saved. Google bills that key for what you use. If Google can't be reached, MapTiler is used for that request.</td></tr>
       </table></div>
       <h3 id="keys">API keys</h3>
       <p>Optional. <span class="ui">Settings → API keys</span> has a page for each key: paste it and tap <span class="ui">Save</span>, or tap <span class="ui">Get a key</span> to open the provider's site. Keys are stored on this phone only. Each page also counts the requests this phone made with that key, <span class="ui">Today</span> and <span class="ui">This month</span>; your provider's own console is the real bill.</p>
@@ -347,7 +347,7 @@ footer a{color:var(--muted)}
         <tr><td>Google Maps key</td><td>Lets you choose Google under <span class="ui">Map provider</span>.</td></tr>
       </table></div>
       <h3>Map style</h3>
-      <p><span class="ui">Settings → Map style</span> sets the look of the map. The styles need a MapTiler key. A dark version switches in at night when the style has one; a <b>*</b> marks a style with no dark version. With the Apple Maps provider the phone shows Apple's map, which follows the phone's light or dark look, and the styles apply to the cluster.</p>
+      <p><span class="ui">Settings → Map style</span> sets the look of the map. The styles need a MapTiler key; without one the row is not shown. A dark version switches in at night when the style has one; a <b>*</b> marks a style with no dark version. With the Apple Maps provider the phone shows Apple's map, which follows the phone's light or dark look, and the styles apply to the cluster.</p>
     </section>
 
     <section id="navigate">
@@ -493,7 +493,7 @@ footer a{color:var(--muted)}
         <tr><td>Bike's Wi‑Fi</td><td>Shows whether the phone is on the bike's Wi‑Fi, and the join details. See <a href="#connect">Connect to your bike</a>.</td></tr>
         <tr><td>Auto-connect</td><td>See <a href="#locked">Auto-connect &amp; a locked phone</a>.</td></tr>
         <tr><td>About</td><td>Opens this manual, the <a href="privacy">privacy policy</a>, the <a href="terms">terms of use</a> and the open-source licences.</td></tr>
-        <tr><td>Help</td><td><span class="ui">Export logs</span> makes a file of recent connection errors, with the app version, your iPhone model and your motorcycle model. It holds no name, location or rides, and nothing is sent until you share the file yourself. See <a href="#trouble">Troubleshooting</a>.</td></tr>
+        <tr><td>Help</td><td><span class="ui">Email us</span> starts an email to us with your recent connection errors, the app version, your iPhone model and your motorcycle model: in Gmail if it is on your iPhone, otherwise in Mail. <span class="ui">Export logs</span> gives you the same as a file. Neither holds a name, location or rides, and nothing is sent until you send it yourself. See <a href="#trouble">Troubleshooting</a>.</td></tr>
         <tr><td>Version</td><td>At the bottom of Settings. There is no account: your name, rides, settings and saved places are kept on this phone only. Deleting the app removes them, so export your rides first if you want to keep them. The app itself stays with your Apple Account: you can install it again from the App Store without paying again.</td></tr>
       </table></div>
     </section>
@@ -530,7 +530,7 @@ footer a{color:var(--muted)}
           Map styles need a MapTiler key: add one in Settings → API keys → <b>MapTiler key</b>. After changing the style or a key, reopen the map or switch streaming off and on. With the Apple Maps provider, the style changes the cluster's map, not the phone's.
         </div></details>
         <details><summary>How do I report a problem?</summary><div>
-          In <b>Settings → Help</b> tap <b>Export logs</b> and send us the file, with what happened and when. Email <a href="mailto:hello.geargyani@gmail.com">hello.geargyani@gmail.com</a>, or message <a href="https://www.instagram.com/geargyani/" target="_blank" rel="noopener">@geargyani</a> on Instagram.
+          In <b>Settings → Help</b> tap <b>Email us</b>, add what happened and when, and send it. Or tap <b>Export logs</b> and send the file to <a href="mailto:hello.geargyani@gmail.com">hello.geargyani@gmail.com</a>, or message <a href="https://www.instagram.com/geargyani/" target="_blank" rel="noopener">@geargyani</a> on Instagram.
         </div></details>
       </div>
     </section>

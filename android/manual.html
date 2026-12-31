@@ -327,7 +327,7 @@ footer a{color:var(--muted)}
         <li>Tap <span class="ui">Get a key</span>. MapTiler's website opens in your browser.</li>
         <li>Tap <span class="ui">Sign in with Google</span> and choose your Google account. The first time, this creates your free MapTiler account. No payment is needed.</li>
         <li>You land on MapTiler's <span class="ui">API keys</span> page. Press and hold the key (the long code under <span class="ui">Key</span>) and choose <span class="ui">Copy link text</span>. If no key is listed, tap <span class="ui">New key</span>, name it <i>KlustrKast</i>, save it, then copy it.</li>
-        <li>Go back to KlustrKast, paste the key into the <span class="ui">MapTiler key</span> box and tap <span class="ui">Save</span>. The map provider switches to <span class="ui">MapTiler + TomTom</span>, and the card now says <i>Using your key — detailed MapTiler maps are on.</i></li>
+        <li>Go back to KlustrKast, paste the key into the <span class="ui">MapTiler key</span> box and tap <span class="ui">Save</span>. The map provider switches to <span class="ui">MapTiler</span>, and the card now says <i>Using your key — detailed MapTiler maps are on.</i></li>
         <li>Close and reopen the map (or switch streaming off and on) to load the new maps. Pick the look you like under <span class="ui">Settings → Map style</span>.</li>
       </ol>
       <div class="figs steps-shots">
@@ -396,9 +396,9 @@ footer a{color:var(--muted)}
       <h3>With Google as the map provider</h3>
       <ul>
         <li>You get Google map tiles on the cluster and the phone, Google routes (Normal is a car route, 2W a two-wheeler route) with traffic, and Google place search. Google routes have no lane arrows.</li>
-        <li>If Google refuses the key (wrong key, an API not turned on, or billing), the app tells you and uses MapTiler + TomTom (OpenStreetMap if you have no MapTiler key) until you change the key or the provider. If a single Google route or search fails, that one request uses the same fallback.</li>
+        <li>If Google refuses the key (wrong key, an API not turned on, or billing), the app tells you and uses MapTiler (OpenStreetMap if you have no MapTiler key) until you change the key or the provider. If a single Google route or search fails, that one request uses the same fallback.</li>
         <li><span class="ui">Eco mode</span>, under the Google key, is on by default: the app fetches one Google tile and splits it to cover four, so the map uses about a quarter of the tile requests Google bills. Turn it off for a sharper map with more detail and smaller labels, at about four times the tile requests.</li>
-        <li>Clearing the Google key puts the provider back to <span class="ui">MapTiler + TomTom</span>, or to <span class="ui">OpenStreetMap</span> if you have no MapTiler key.</li>
+        <li>Clearing the Google key puts the provider back to <span class="ui">MapTiler</span>, or to <span class="ui">OpenStreetMap</span> if you have no MapTiler key.</li>
       </ul>
     </section>
 
@@ -568,8 +568,8 @@ footer a{color:var(--muted)}
       <p>Most of these are under <span class="ui">Settings → Navigation &amp; maps</span>.</p>
       <div class="tbl"><table>
         <tr><th>Setting</th><th>What it does</th></tr>
-        <tr><td>Map provider</td><td><b>OpenStreetMap</b> (the default, no key needed), <b>MapTiler + TomTom</b>, which needs your MapTiler key (<a href="#maptiler">step-by-step guide</a>), <b>Google</b>, which uses your own Google key for maps, routes and search (<a href="#google">Google maps (your own key)</a>), or <b>Android Auto</b> (<a href="#aa">Android Auto</a>). Tapping MapTiler + TomTom or Google before its key is saved tells you which key to add. Saving a MapTiler key switches the provider to MapTiler + TomTom; removing it switches back to OpenStreetMap. Reopen the map or restart streaming to apply.</td></tr>
-        <tr><td>Map style</td><td>The look of the map on phone and cluster (Streets, Outdoor, Topo, Satellite and more). Needs MapTiler + TomTom as the map provider; OpenStreetMap has one look, light by day and dark at night. A dark version switches in at night; styles marked <b>*</b> (Satellite and Hybrid) have none, so they stay light at night. With the Google provider the choices are Roadmap, Satellite * and Hybrid (satellite) *. Reopen the map or restart streaming to apply. Satellite styles use more data.</td></tr>
+        <tr><td>Map provider</td><td><b>OpenStreetMap</b> (the default, no key needed), <b>MapTiler</b>, which needs your MapTiler key (<a href="#maptiler">step-by-step guide</a>), <b>Google</b>, which uses your own Google key for maps, routes and search (<a href="#google">Google maps (your own key)</a>), or <b>Android Auto</b> (<a href="#aa">Android Auto</a>). Tapping MapTiler or Google before its key is saved tells you which key to add. Saving a MapTiler key switches the provider to MapTiler; removing it switches back to OpenStreetMap. Reopen the map or restart streaming to apply.</td></tr>
+        <tr><td>Map style</td><td>The look of the map on phone and cluster. The list follows the map provider. OpenStreetMap: Standard (in colour) or Grey (a plain grey map that lets your route stand out); both turn dark at night. MapTiler: Streets, Outdoor, Topo, Satellite and more. A dark version switches in at night; styles marked <b>*</b> (Satellite and Hybrid) have none, so they stay light at night. With the Google provider the choices are Roadmap, Satellite * and Hybrid (satellite) *. Reopen the map or restart streaming to apply. Satellite styles use more data.</td></tr>
         <tr><td>Live traffic</td><td>Needs a TomTom key, or Google as the map provider. Slow stretches of your route are drawn in amber, and jams or closed roads in red. Traffic is counted in your arrival time, which is updated every 20 minutes while you navigate. Your route and turn instructions don't change. Turn <i>Show traffic</i> off to plan the route once and keep it as it is.</td></tr>
         <tr><td>Route guidance</td><td><b>Normal guidance</b> is quicker to plan and includes lane guidance. <b>2W guidance</b> avoids roads motorcycles aren't allowed on, such as some expressways. Switch to 2W only if Normal sends you down a road you can't ride. It applies to the next route you plan (or the next reroute). You can also switch for a single trip on the route preview.</td></tr>
         <tr><td>Location source</td><td>Leave on <b>Fused + GPS (recommended)</b>. Try <i>GPS only</i> if the map jumps; try <i>Fused + GPS + Network</i> only if GPS won't lock on your phone. <i>Fused only</i> is the lightest on battery but can lag. Applies the next time navigation or streaming starts.</td></tr>
@@ -584,7 +584,7 @@ footer a{color:var(--muted)}
       <div class="tbl"><table>
         <tr><th>Key</th><th>What it gives you</th></tr>
         <tr><td>MapTiler key</td><td>Detailed maps and the <span class="ui">Map style</span> choices. Free at cloud.maptiler.com (<a href="#maptiler">step-by-step guide</a>). Without it, the map provider is OpenStreetMap.</td></tr>
-        <tr><td>TomTom key</td><td>TomTom routing, live traffic and richer place search. Free at developer.tomtom.com (20,000 requests a month). Works with OpenStreetMap and MapTiler + TomTom as the map provider. Without it, or when it runs out, routing falls back to free open routers and search to OpenStreetMap.</td></tr>
+        <tr><td>TomTom key</td><td>TomTom routing, live traffic and richer place search. Free at developer.tomtom.com (20,000 requests a month). Works with OpenStreetMap and MapTiler as the map provider. Without it, or when it runs out, routing falls back to free open routers and search to OpenStreetMap.</td></tr>
         <tr><td>Google Maps key</td><td>Lets you choose Google under <span class="ui">Map provider</span>, for Google's maps, routes and search. Google bills your account for what you use (<a href="#google">step-by-step guide</a>).</td></tr>
       </table></div>
 
@@ -627,10 +627,10 @@ footer a{color:var(--muted)}
           That's normal most of the time. Only stretches where traffic actually adds a delay, and closed roads, are coloured, so a route with moving traffic stays blue. Colour is drawn on the route you've selected, so in the preview tap another route card to see its jams. Check that a TomTom key is saved in Settings → API keys (or that Google is your map provider) and that <b>Show traffic</b> is on in Settings → Live traffic.
         </div></details>
         <details><summary>The map style doesn't change, or the map looks basic</summary><div>
-          Map styles need a MapTiler key and MapTiler + TomTom as the map provider: add the key in Settings → API keys → <b>MapTiler key</b>. After changing the style or a key, reopen the map or switch streaming off and on.
+          Each map provider has its own styles. For the MapTiler ones (Streets, Outdoor, Satellite and more), add the key in Settings → API keys → <b>MapTiler key</b> and choose MapTiler as the map provider. After changing the style or a key, reopen the map or switch streaming off and on.
         </div></details>
         <details><summary>Google maps stopped, or the app says Google refused the key</summary><div>
-          The app has switched back to MapTiler + TomTom (OpenStreetMap if you have no MapTiler key) for now. In Google Cloud, check that Map Tiles API, Routes API and Places API (New) are turned on, that all three are ticked under the key's <b>API restrictions</b>, that billing is set up, and that the key isn't restricted to an Android app. See <a href="#google-key">the step-by-step guide</a>. Then save the key again in Settings → API keys → <b>Google Maps key</b>, which gives Google another try.
+          The app has switched back to MapTiler (OpenStreetMap if you have no MapTiler key) for now. In Google Cloud, check that Map Tiles API, Routes API and Places API (New) are turned on, that all three are ticked under the key's <b>API restrictions</b>, that billing is set up, and that the key isn't restricted to an Android app. See <a href="#google-key">the step-by-step guide</a>. Then save the key again in Settings → API keys → <b>Google Maps key</b>, which gives Google another try.
         </div></details>
         <details><summary>No song title on the cluster, or the buttons control the wrong app</summary><div>
           Grant notification access: Settings → Permissions → <b>Enable notification access</b>.
