@@ -359,8 +359,8 @@ footer a{color:var(--muted)}
       <div class="tbl"><table>
         <tr><th>Provider</th><th>What you get</th></tr>
         <tr><td>Apple Maps + OpenStreetMap</td><td>The one the app starts with. Apple's map on the phone, Apple routes for Normal guidance (with a traffic-aware arrival time) and Apple place search. The cluster shows an OpenStreetMap map with your route on it. No key needed.</td></tr>
-        <tr><td>MapTiler + TomTom</td><td>MapTiler maps, with TomTom routing, live traffic and place search, using your own free keys. With no key added it uses a basic OpenStreetMap map on the phone and the cluster, and free open routing.</td></tr>
-        <tr><td>Google</td><td>Google maps on the phone and the cluster, Google routes with traffic and Google place search, using your own Google Maps key. Google bills that key for what you use. If Google can't be reached, MapTiler + TomTom is used for that request.</td></tr>
+        <tr><td>MapTiler + TomTom</td><td>MapTiler maps, with TomTom routing, live traffic and place search, using your own free keys. It needs a MapTiler key: until one is saved in <span class="ui">Settings → API keys</span> this choice is locked, and tapping it tells you to add the key. If you remove the key later, the app goes back to Apple Maps + OpenStreetMap.</td></tr>
+        <tr><td>Google</td><td>Google maps on the phone and the cluster, Google routes with traffic and Google place search, using your own Google Maps key. Locked until that key is saved. Google bills that key for what you use. If Google can't be reached, MapTiler + TomTom is used for that request.</td></tr>
       </table></div>
       <h3 id="keys">API keys</h3>
       <p>Optional. <span class="ui">Settings → API keys</span> has a page for each key: paste it and tap <span class="ui">Save</span>, or tap <span class="ui">Get a key</span> to open the provider's site. Keys are stored on this phone only. Each page also counts the requests this phone made with that key, <span class="ui">Today</span> and <span class="ui">This month</span>; your provider's own console is the real bill.</p>
@@ -394,7 +394,6 @@ footer a{color:var(--muted)}
         <li>Tap <span class="ui">Start navigation</span>.</li>
       </ol>
       <p class="lead-in">Before your first guided ride, <span class="ui">Before you ride</span> shows a short safety notice. Tap <span class="ui">I understand</span> to go on. It is asked once.</p>
-      <p class="lead-in">If no MapTiler key is set, <span class="ui">Start navigation</span> may first show <span class="ui">Add a MapTiler key</span>. Tap <span class="ui">Continue without</span> to ride without one.</p>
 
       <h3>While riding</h3>
       <ul>
